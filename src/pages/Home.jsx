@@ -23,8 +23,8 @@ import grey15 from "/assets/images/pages/home/interior-3.jpg";
 import grey2 from "/assets/images/pages/home/interior-4.jpg";
 
 // 1001 SW house photos for the story scroll section
-import house1 from "../../assets/1001-sw-120th-dr/facade.jpg";
-import house2 from "../../assets/1001-sw-120th-dr/detail-2.jpg";
+import house1 from "/assets/images/pages/past-projects/project-1/thumbnail.jpg";
+import house2 from "/assets/images/pages/past-projects/project-1/detail-2.jpg";
 
 const ZOOM_IMAGES = [zoom1, zoom2, zoom3, zoom4, zoom5, zoom6];
 

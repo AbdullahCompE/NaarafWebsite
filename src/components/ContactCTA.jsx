@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, Phone, Facebook, ArrowUpRight } from 'lucide-react';
-import doorImg from '../../assets/1001-sw-120th-dr/entrance.jpg';
+import doorImg from '/assets/images/pages/contact/entrance.jpg';
 
 export default function ContactCTA({
   headlineTop = 'ENVISION YOUR',

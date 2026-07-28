@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { Mail, Phone, ArrowUpRight, X, MapPin } from 'lucide-react';
-import doorImg from '../../assets/1001-sw-120th-dr/entrance.jpg';
+import doorImg from '/assets/images/pages/contact/entrance.jpg';
 
 // v1.1: layouts now diverge between desktop and mobile (both render below;
 // CSS picks the right one). Both fit on screen WITHOUT scrolling.
