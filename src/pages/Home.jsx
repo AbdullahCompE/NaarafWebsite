@@ -1,55 +1,52 @@
-import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight } from "lucide-react";
 
-import MagneticButton from '../components/MagneticButton';
-import LetsTalkCTA from '../components/LetsTalkCTA';
+import MagneticButton from "../components/MagneticButton";
+import LetsTalkCTA from "../components/LetsTalkCTA";
 
-import plantImg from '../../assets/home/hero_section3.png';
+import plantImg from "/assets/images/hero/hero-home.png";
 
 // Heart-of-Florida zoom stack
-import zoom1 from '../../assets/zoom/1.png';
-import zoom2 from '../../assets/zoom/2.png';
-import zoom3 from '../../assets/zoom/3.png';
-import zoom4 from '../../assets/zoom/4.png';
-import zoom5 from '../../assets/zoom/5.png';
-import zoom6 from '../../assets/zoom/6.png';
+import zoom1 from "/assets/images/pages/home/zoom/zoom-1.png";
+import zoom2 from "/assets/images/pages/home/zoom/zoom-2.png";
+import zoom3 from "/assets/images/pages/home/zoom/zoom-3.png";
+import zoom4 from "/assets/images/pages/home/zoom/zoom-4.png";
+import zoom5 from "/assets/images/pages/home/zoom/zoom-5.png";
+import zoom6 from "/assets/images/pages/home/zoom/zoom-6.png";
 
 // Greystone interior photos
-import grey10 from '../../assets/Greystone 3981 NW 63rd/10__mg_1942.jpg';
-import grey12 from '../../assets/Greystone 3981 NW 63rd/12__mg_1975.jpg';
-import grey15 from '../../assets/Greystone 3981 NW 63rd/15__mg_1981.jpg';
-import grey2  from '../../assets/Greystone 3981 NW 63rd/2__mg_1960.jpg';
+import grey10 from "/assets/images/pages/home/interior-1.jpg";
+import grey12 from "/assets/images/pages/home/interior-2.jpg";
+import grey15 from "/assets/images/pages/home/interior-3.jpg";
+import grey2 from "/assets/images/pages/home/interior-4.jpg";
 
 // 1001 SW house photos for the story scroll section
-import house1 from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_980_fb6ae9ce9f7aa75cea1d22e90f9d85bf-uncropped_scaled_within_1536_1152.jpg';
-import house2 from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_672_214d2582741dfee4e4ab1c5544acff03-cc_ft_1152.jpg';
+import house1 from "../../assets/1001-sw-120th-dr/facade.jpg";
+import house2 from "../../assets/1001-sw-120th-dr/detail-2.jpg";
 
 const ZOOM_IMAGES = [zoom1, zoom2, zoom3, zoom4, zoom5, zoom6];
 
 const STORY = [
   {
-    title: 'From design',
-    titleItalic: 'to blueprint',
-    body:
-      'Every home begins with a long conversation. We translate the way you live into a precise, build-ready set of plans.',
+    title: "From design",
+    titleItalic: "to blueprint",
+    body: "Every home begins with a long conversation. We translate the way you live into a precise, build-ready set of plans.",
     big: grey10,
     small: grey2,
   },
   {
-    title: 'Crafted',
-    titleItalic: 'on site',
-    body:
-      'Hand-selected materials, master tradespeople, and a project lead who walks the site with you, week after week.',
+    title: "Crafted",
+    titleItalic: "on site",
+    body: "Hand-selected materials, master tradespeople, and a project lead who walks the site with you, week after week.",
     big: grey12,
     small: grey15,
   },
   {
-    title: 'Delivered',
-    titleItalic: 'with care',
-    body:
-      'A final walkthrough, an unhurried handover, and a relationship that continues long after the keys change hands.',
+    title: "Delivered",
+    titleItalic: "with care",
+    body: "A final walkthrough, an unhurried handover, and a relationship that continues long after the keys change hands.",
     big: house1,
     small: house2,
   },
@@ -58,24 +55,98 @@ const STORY = [
 // Number of horizontal slices for the big-image "cut up" reveal in section 5.
 const STORY_SLICES = 5;
 
+// Every image the home page uses — the preloader waits on all of these before
+// any entrance animation is allowed to play.
+const HOME_IMAGES = [
+  plantImg,
+  ...ZOOM_IMAGES,
+  grey10,
+  grey12,
+  grey15,
+  grey2,
+  house1,
+  house2,
+];
+
 export default function Home({ navigate }) {
-  const heroRef     = useRef(null);
-  const heartRef    = useRef(null);
+  const heroRef = useRef(null);
+  const heartRef = useRef(null);
   const greystoneRef = useRef(null);
-  const visionRef   = useRef(null);
-  const storyRef    = useRef(null);
+  const visionRef = useRef(null);
+  const storyRef = useRef(null);
+
+  // ===== Temporary preloader =====
+  // A plain black "Loading" screen that holds back every entrance animation
+  // until the home imagery has decoded. NOTE: intentionally minimal — a proper
+  // preloader will replace this later.
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
+
+  // Preload all home images, then flip `assetsReady`. A safety timeout makes
+  // sure we never hang if an asset stalls or fails.
+  useEffect(() => {
+    let loaded = 0;
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled) setAssetsReady(true);
+    };
+    if (!HOME_IMAGES.length) {
+      done();
+      return;
+    }
+    HOME_IMAGES.forEach((src) => {
+      const img = new Image();
+      const tick = () => {
+        loaded += 1;
+        if (loaded >= HOME_IMAGES.length) done();
+      };
+      img.onload = tick;
+      img.onerror = tick;
+      img.src = src;
+    });
+    const fallback = setTimeout(done, 8000);
+    return () => {
+      cancelled = true;
+      clearTimeout(fallback);
+    };
+  }, []);
+
+  // Lock scroll while the loader is up.
+  useEffect(() => {
+    document.body.style.overflow = showLoader ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showLoader]);
+
+  // Once ready: reset to the top, then unmount the loader after it fades out.
+  useEffect(() => {
+    if (!assetsReady) return;
+    window.scrollTo(0, 0);
+    const t = setTimeout(() => setShowLoader(false), 550); // matches fade duration
+    return () => clearTimeout(t);
+  }, [assetsReady]);
 
   // ===== Hero entrance =====
   useEffect(() => {
+    if (!assetsReady) return;
     let ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.hero-bg-img', { scale: 1.15, duration: 2.4, ease: 'power2.out' }, 0)
-        .from('.hero-display .word', { y: 80, opacity: 0, duration: 1.2, stagger: 0.05 }, 0.3)
-        .from('.hero-sub', { y: 20, opacity: 0, duration: 0.9 }, 0.6)
-        .from('.hero-cta', { y: 20, opacity: 0, duration: 0.8 }, 0.8);
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(
+        ".hero-bg-img",
+        { scale: 1.15, duration: 2.4, ease: "power2.out" },
+        0,
+      )
+        .from(
+          ".hero-display .word",
+          { y: 80, opacity: 0, duration: 1.2, stagger: 0.05 },
+          0.3,
+        )
+        .from(".hero-sub", { y: 20, opacity: 0, duration: 0.9 }, 0.6)
+        .from(".hero-cta", { y: 20, opacity: 0, duration: 0.8 }, 0.8);
     });
     return () => ctx.revert();
-  }, []);
+  }, [assetsReady]);
 
   // ===== From the Heart of Florida — auto-play zoom-out stack =====
   // First transition (1 → 2) is triggered by scroll; the rest auto-play.
@@ -83,9 +154,10 @@ export default function Home({ navigate }) {
   // animation feels snappier the further into it you get.
   // Every layer slides in from the TOP downward.
   useEffect(() => {
+    if (!assetsReady) return;
     let ctx = gsap.context(() => {
-      const layers = gsap.utils.toArray('.zoom-layer');
-      const title  = '.heart-title';
+      const layers = gsap.utils.toArray(".zoom-layer");
+      const title = ".heart-title";
 
       // Initial state: image 1 visible, images 2-6 stacked above the frame
       layers.forEach((layer, i) => {
@@ -95,7 +167,7 @@ export default function Home({ navigate }) {
 
       const tl = gsap.timeline({
         paused: true,
-        defaults: { ease: 'power3.out' },
+        defaults: { ease: "power3.out" },
       });
 
       // ─── HEART-OF-FLORIDA TIMING KNOBS (v0.7) ───────────────────────────
@@ -106,8 +178,8 @@ export default function Home({ navigate }) {
       //   • delayDecay— each later gap shrinks by this factor (e.g. 0.5 means
       //                 the next gap is half the previous one).
       // ────────────────────────────────────────────────────────────────────
-      const slideDur   = 0.3;
-      const baseDelay  = 0.18;
+      const slideDur = 0.3;
+      const baseDelay = 0.18;
       const delayDecay = 0.55;
 
       for (let i = 1; i < layers.length; i++) {
@@ -115,10 +187,14 @@ export default function Home({ navigate }) {
           tl.to(layers[i], { yPercent: 0, duration: slideDur }, 0);
         } else {
           const gap = baseDelay * Math.pow(delayDecay, i - 2);
-          tl.to(layers[i], { yPercent: 0, duration: slideDur }, `+=${gap.toFixed(3)}`);
+          tl.to(
+            layers[i],
+            { yPercent: 0, duration: slideDur },
+            `+=${gap.toFixed(3)}`,
+          );
         }
       }
-      tl.to(title, { autoAlpha: 1, y: 0, duration: 0.5 }, '+=0.08');
+      tl.to(title, { autoAlpha: 1, y: 0, duration: 0.5 }, "+=0.08");
 
       // Single scroll trigger fires the entire (otherwise time-based) timeline.
       // v0.4: deferred until the section's TOP reaches roughly 20% from the
@@ -126,58 +202,60 @@ export default function Home({ navigate }) {
       // before the animation kicks off.
       ScrollTrigger.create({
         trigger: heartRef.current,
-        start: 'top 20%',
+        start: "top 20%",
         once: true,
         onEnter: () => tl.play(),
       });
     });
     return () => ctx.revert();
-  }, []);
+  }, [assetsReady]);
 
   // ===== Greystone gallery =====
   useEffect(() => {
+    if (!assetsReady) return;
     let ctx = gsap.context(() => {
-      gsap.from('.grey-card', {
+      gsap.from(".grey-card", {
         y: 80,
         opacity: 0,
         duration: 1.1,
         stagger: 0.15,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: greystoneRef.current, start: 'top 70%' },
+        ease: "power3.out",
+        scrollTrigger: { trigger: greystoneRef.current, start: "top 70%" },
       });
-      gsap.from('.grey-word', {
+      gsap.from(".grey-word", {
         y: 60,
         opacity: 0,
         duration: 1.2,
         stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: greystoneRef.current, start: 'top 60%' },
+        ease: "power3.out",
+        scrollTrigger: { trigger: greystoneRef.current, start: "top 60%" },
       });
     });
     return () => ctx.revert();
-  }, []);
+  }, [assetsReady]);
 
   // ===== Vision section =====
   useEffect(() => {
+    if (!assetsReady) return;
     let ctx = gsap.context(() => {
-      gsap.from('.vision-img', {
+      gsap.from(".vision-img", {
         scale: 1.1,
         opacity: 0,
         duration: 1.5,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: visionRef.current, start: 'top 75%' },
+        ease: "power2.out",
+        scrollTrigger: { trigger: visionRef.current, start: "top 75%" },
       });
-      gsap.from('.vision-title .line', {
+      gsap.from(".vision-title .line", {
         y: 60,
         opacity: 0,
         duration: 1.1,
         stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: visionRef.current, start: 'top 65%' },
+        ease: "power3.out",
+        scrollTrigger: { trigger: visionRef.current, start: "top 65%" },
       });
     });
     return () => ctx.revert();
-  }, []);
+  }, [assetsReady]);
 
   // ===== Story scroll — pinned, scrubbed reveal stack =====
   //
@@ -196,104 +274,129 @@ export default function Home({ navigate }) {
   // v1.0: gated to DESKTOP via gsap.matchMedia — mobile renders a horizontal
   // swipe carousel below (see `.story-mobile`) and the navbar stays visible.
   useEffect(() => {
+    if (!assetsReady) return;
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px)', () => {
-      const layers = gsap.utils.toArray('.story-layer');
-      const total  = layers.length;
+    mm.add("(min-width: 768px)", () => {
+      const layers = gsap.utils.toArray(".story-layer");
+      const total = layers.length;
       const segment = () => window.innerHeight * 1.6;
-      const pinLen  = () => (total - 1) * segment();
+      const pinLen = () => (total - 1) * segment();
 
       // Initial state.
       layers.forEach((layer, i) => {
-        const slices    = layer.querySelectorAll('.story-slice');
-        const textBlock = layer.querySelector('.story-text-block');
-        const smallImg  = layer.querySelector('.story-small-wrap');
+        const slices = layer.querySelectorAll(".story-slice");
+        const textBlock = layer.querySelector(".story-text-block");
+        const smallImg = layer.querySelector(".story-small-wrap");
         if (i === 0) {
-          gsap.set(slices, { clipPath: 'inset(0% 0% 0% 0%)' });
+          gsap.set(slices, { clipPath: "inset(0% 0% 0% 0%)" });
           gsap.set(textBlock, { autoAlpha: 1, y: 0 });
-          if (smallImg) gsap.set(smallImg, { clipPath: 'inset(0% 0% 0% 0%)' });
+          if (smallImg) gsap.set(smallImg, { clipPath: "inset(0% 0% 0% 0%)" });
         } else {
           gsap.set(layer, { autoAlpha: 1 });
-          gsap.set(slices, { clipPath: 'inset(0% 0% 100% 0%)' });
+          gsap.set(slices, { clipPath: "inset(0% 0% 100% 0%)" });
           gsap.set(textBlock, { autoAlpha: 0, y: 24 });
-          if (smallImg) gsap.set(smallImg, { clipPath: 'inset(0% 0% 100% 0%)' });
+          if (smallImg)
+            gsap.set(smallImg, { clipPath: "inset(0% 0% 100% 0%)" });
         }
       });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: storyRef.current,
-          start: 'top top',
+          start: "top top",
           end: () => `+=${pinLen()}`,
-          scrub: true,
+          scrub: 1, // slight smoothing beats `true`
           pin: true,
           anticipatePin: 1,
+          snap: {
+            snapTo: 1 / (total - 1), // one stop per layer (0, 0.5, 1 for 3 panels)
+            duration: { min: 0.2, max: 0.5 },
+            delay: 0.05,
+            ease: "power1.inOut",
+          },
         },
       });
 
-      // Each transition = 1 unit on the timeline.
-      // Image reveal spans the whole unit. Old text fades out in [0 → 0.3];
-      // there's a deliberate gap, and the new text fades in in [0.55 → 0.85].
+      // Reveal budget within one unit. Keep SPREAD + DUR <= REVEAL_SPAN.
+      const REVEAL_SPAN = 0.9; // leave 0.1 of dead scroll at the end of each unit
+      const SPREAD = 0.35; // total time between first and last slice
+      const SLICE_DUR = REVEAL_SPAN - SPREAD;
+
       for (let i = 1; i < total; i++) {
-        const slices   = layers[i].querySelectorAll('.story-slice');
-        const newText  = layers[i].querySelector('.story-text-block');
-        const oldText  = layers[i - 1].querySelector('.story-text-block');
-        const smallImg = layers[i].querySelector('.story-small-wrap');
+        const slices = layers[i].querySelectorAll(".story-slice");
+        const newText = layers[i].querySelector(".story-text-block");
+        const oldText = layers[i - 1].querySelector(".story-text-block");
+        const smallImg = layers[i].querySelector(".story-small-wrap");
         const segStart = i - 1;
 
-        tl.to(slices, {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          stagger: 0.08,
-          duration: 1,
-          ease: 'none',
-        }, segStart);
+        tl.to(
+          slices,
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            stagger: { amount: SPREAD, from: "start" },
+            duration: SLICE_DUR,
+            ease: "none",
+          },
+          segStart,
+        );
 
         if (smallImg) {
-          tl.to(smallImg, {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.85,
-            ease: 'none',
-          }, segStart + 0.05);
+          tl.to(
+            smallImg,
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: REVEAL_SPAN - 0.05,
+              ease: "none",
+            },
+            segStart + 0.05,
+          );
         }
 
-        // Old text exits first…
-        tl.to(oldText, {
-          autoAlpha: 0,
-          y: -24,
-          duration: 0.3,
-          ease: 'power2.in',
-        }, segStart);
+        tl.to(
+          oldText,
+          {
+            autoAlpha: 0,
+            y: -24,
+            duration: 0.3,
+            ease: "power2.in",
+          },
+          segStart,
+        );
 
-        // …then new text enters after a clear gap.
-        tl.to(newText, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.3,
-          ease: 'power2.out',
-        }, segStart + 0.55);
+        tl.to(
+          newText,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          },
+          segStart + 0.55,
+        );
       }
 
       // Scroll-bar fill across the entire timeline.
       tl.fromTo(
-        '.story-progress-fill',
+        ".story-progress-fill",
         { scaleY: 0 },
-        { scaleY: 1, duration: total - 1, ease: 'none' },
-        0
+        { scaleY: 1, duration: total - 1, ease: "none" },
+        0,
       );
 
       // Slide the global navbar up while inside this section.
       ScrollTrigger.create({
         trigger: storyRef.current,
-        start: 'top 80%',
-        end: () => `+=${window.innerHeight * 0.2 + pinLen() + window.innerHeight * 0.4}`,
-        toggleClass: { className: 'nav-hidden', targets: '#nav-rail' },
+        start: "top 80%",
+        end: () =>
+          `+=${window.innerHeight * 0.2 + pinLen() + window.innerHeight * 0.4}`,
+        toggleClass: { className: "nav-hidden", targets: "#nav-rail" },
       });
     });
     return () => mm.revert();
-  }, []);
+  }, [assetsReady]);
 
   const splitWords = (s) =>
-    s.split(' ').map((w, i) => (
+    s.split(" ").map((w, i) => (
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
       </span>
@@ -301,6 +404,20 @@ export default function Home({ navigate }) {
 
   return (
     <>
+      {/* ============== TEMPORARY PRELOADER (replace later) ============== */}
+      {showLoader && (
+        <div
+          className={`fixed inset-0 z-[200] bg-black flex items-center justify-center transition-opacity duration-500 ease-out ${
+            assetsReady ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+          aria-hidden={assetsReady}
+        >
+          <span className="font-mono text-white/80 text-sm md:text-base tracking-[0.4em] uppercase animate-pulse">
+            Loading
+          </span>
+        </div>
+      )}
+
       {/* ============== 1. HERO ============== */}
       <section
         ref={heroRef}
@@ -319,7 +436,7 @@ export default function Home({ navigate }) {
         <div className="relative z-10 max-w-[1780px] mx-auto px-6 md:px-12 pt-40 md:pt-48 pb-16 min-h-[100svh] flex flex-col justify-end">
           <div className="max-w-5xl">
             <h1 className="hero-display font-sans font-bold uppercase text-white leading-[0.95] text-[clamp(2.5rem,6.5vw,7rem)] tracking-tight">
-              {splitWords('Your vision is the')}
+              {splitWords("Your vision is the")}
             </h1>
             {/*
               ▼ "Blueprint" word — FONT SIZE is set on the line below.
@@ -329,24 +446,27 @@ export default function Home({ navigate }) {
                   · max  = 12.5rem (desktop ceiling)
                 Adjust any of those three values to resize.
             */}
-            <div className="hero-display font-display italic font-normal text-white text-[clamp(4.5rem,16vw,12.5rem)] leading-[0.78] tracking-tight mt-1 md:mt-2">
+            <div className="hero-display font-display italic font-normal text-white text-[clamp(4.5rem,16vw,12.5rem)] leading-[0.78] tracking-tight mb-[0.15em] mt-1 md:mt-2">
               <span className="word inline-block">Blueprint.</span>
             </div>
             <p className="hero-sub mt-6 max-w-2xl font-sans text-white/85 text-lg md:text-xl leading-relaxed">
-              Design-led custom homes built for the way you live. A boutique homebuilder for discerning clients.
+              Design-led custom homes built for the way you live. A boutique
+              homebuilder for discerning clients.
             </p>
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-4">
               <MagneticButton
                 variant="brown"
                 size="lg"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-contact'))}
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent("open-contact"))
+                }
               >
                 Book a consultation <ArrowRight size={20} />
               </MagneticButton>
               <MagneticButton
                 variant="outline"
                 size="lg"
-                onClick={() => navigate('/past-projects')}
+                onClick={() => navigate("/past-projects")}
                 className="backdrop-blur-md bg-white/5"
               >
                 See past projects
@@ -395,7 +515,10 @@ export default function Home({ navigate }) {
       {/* v0.3: unified section background — was `bg-teal`, now `bg-deep` (#133630)
           v1.0: reverted the v0.9 mobile reflow and removed the brightness
           dimming on all three images. */}
-      <section ref={greystoneRef} className="relative w-full bg-deep py-20 md:py-28 overflow-hidden">
+      <section
+        ref={greystoneRef}
+        className="relative w-full bg-deep py-20 md:py-28 overflow-hidden"
+      >
         <div className="max-w-[1780px] mx-auto px-6 md:px-12">
           <div className="relative">
             {/* Image grid — no rounded corners; middle is higher than sides */}
@@ -445,11 +568,15 @@ export default function Home({ navigate }) {
             >
               {/* "Greystone" — LEFT of center */}
               <span className="grey-word block w-full pl-[8%] md:pl-[14%] text-left">
-                <span className="inline-block md:translate-x-[6%]">Greystone</span>
+                <span className="inline-block md:translate-x-[6%]">
+                  Greystone
+                </span>
               </span>
               {/* "Residences" — RIGHT of center */}
               <span className="grey-word block w-full pr-[8%] md:pr-[14%] text-right mt-2 md:mt-4">
-                <em className="not-italic inline-block md:translate-x-[-6%]">Residences</em>
+                <em className="not-italic inline-block md:translate-x-[-6%]">
+                  Residences
+                </em>
               </span>
             </h2>
           </div>
@@ -457,10 +584,17 @@ export default function Home({ navigate }) {
       </section>
 
       {/* ============== 4. A VISION OF INSPIRED LIVING ============== */}
-      <section ref={visionRef} className="relative w-full bg-deep py-20 md:py-28 overflow-hidden">
+      <section
+        ref={visionRef}
+        className="relative w-full bg-deep py-20 md:py-28 overflow-hidden"
+      >
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
           <div className="vision-img md:col-span-7 img-zoom overflow-hidden aspect-[4/3]">
-            <img src={grey10} alt="Open concept kitchen and dining" className="w-full h-full object-cover" />
+            <img
+              src={grey10}
+              alt="Open concept kitchen and dining"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="vision-title md:col-span-5">
             <h2 className="font-display text-white text-[clamp(2.5rem,7vw,7rem)] leading-[0.92] tracking-tight">
@@ -469,7 +603,8 @@ export default function Home({ navigate }) {
               <span className="line block">LIVING</span>
             </h2>
             <p className="line mt-6 max-w-md text-white/75 text-lg leading-relaxed">
-              Spaces shaped by the rhythms of your life — sunlight, gathering, calm, and craft.
+              Spaces shaped by the rhythms of your life — sunlight, gathering,
+              calm, and craft.
             </p>
           </div>
         </div>
@@ -488,7 +623,7 @@ export default function Home({ navigate }) {
             <div className="relative h-72 w-px bg-white/15">
               <div
                 className="story-progress-fill absolute left-1/2 -translate-x-1/2 top-0 w-[3px] bg-gold origin-top"
-                style={{ height: '100%', transform: 'scaleY(0)' }}
+                style={{ height: "100%", transform: "scaleY(0)" }}
               />
             </div>
           </div>
@@ -509,7 +644,9 @@ export default function Home({ navigate }) {
                   <div className="story-text-block">
                     <h3 className="font-display text-white text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-tight">
                       <span className="block">{panel.title}</span>
-                      <em className="not-italic block italic">{panel.titleItalic}</em>
+                      <em className="not-italic block italic">
+                        {panel.titleItalic}
+                      </em>
                     </h3>
                     <p className="mt-6 max-w-md font-sans text-white/75 text-lg leading-relaxed">
                       {panel.body}
@@ -526,9 +663,9 @@ export default function Home({ navigate }) {
                         key={s}
                         className="story-slice absolute left-0 right-0 overflow-hidden"
                         style={{
-                          top:    `${(s * 100) / STORY_SLICES}%`,
+                          top: `${(s * 100) / STORY_SLICES}%`,
                           height: `${100 / STORY_SLICES}%`,
-                          willChange: 'clip-path',
+                          willChange: "clip-path",
                         }}
                       >
                         <img
@@ -538,7 +675,7 @@ export default function Home({ navigate }) {
                           className="absolute left-0 w-full object-cover"
                           style={{
                             height: `${STORY_SLICES * 100}%`,
-                            top:    `-${s * 100}%`,
+                            top: `-${s * 100}%`,
                           }}
                         />
                       </div>
@@ -552,7 +689,7 @@ export default function Home({ navigate }) {
                       left-[20%] -translate-x-1/2
                       w-[34%] aspect-[3/4]
                       overflow-hidden shadow-2xl"
-                    style={{ willChange: 'clip-path' }}
+                    style={{ willChange: "clip-path" }}
                   >
                     <img
                       src={panel.small}
@@ -599,7 +736,9 @@ export default function Home({ navigate }) {
               <div className="mt-6">
                 <h3 className="font-display text-white text-[clamp(2rem,8vw,2.75rem)] leading-[1] tracking-tight">
                   <span className="block">{panel.title}</span>
-                  <em className="not-italic block italic">{panel.titleItalic}</em>
+                  <em className="not-italic block italic">
+                    {panel.titleItalic}
+                  </em>
                 </h3>
                 <p className="mt-4 font-sans text-white/75 text-base leading-relaxed">
                   {panel.body}

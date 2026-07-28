@@ -4,9 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import LetsTalkCTA from '../components/LetsTalkCTA';
 
-import heroImg from '../../assets/Greystone 3981 NW 63rd/14__mg_1984.jpg';
-import portraitImg from '../../assets/Greystone 3981 NW 63rd/10__mg_1942.jpg';
-import craftImg from '../../assets/Greystone 3981 NW 63rd/12__mg_1975.jpg';
+import heroImg from '/assets/images/hero/hero-about.png';
+import portraitImg from '/assets/images/pages/about/florida-map.png';
+import craftImg from '/assets/images/pages/about/banner.jpg';
 
 const VALUES = [
   {

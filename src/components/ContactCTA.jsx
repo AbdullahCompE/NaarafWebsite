@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, Phone, Facebook, ArrowUpRight } from 'lucide-react';
-import doorImg from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_986_a201ffbf33d8f69540dc8f921d00e929-uncropped_scaled_within_1344_1008.jpg';
+import doorImg from '../../assets/1001-sw-120th-dr/entrance.jpg';
 
 export default function ContactCTA({
   headlineTop = 'ENVISION YOUR',

@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Menu, X } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 import { ROUTES } from '../router';
-import logoWhite from '../../assets/logo/ABR Developers Logo-white.png';
+import logoWhite from '../../assets/logo/abr-logo-white.png';
 
 const LINKS = [
   { label: 'Home',              to: ROUTES.home },

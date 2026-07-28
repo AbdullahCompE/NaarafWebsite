@@ -3,13 +3,13 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MapPin, X } from 'lucide-react';
 
-import heroImg from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_1250_dfd527db64f237168eb328ea7a44d8c9-uncropped_scaled_within_1536_1152.jpg';
-import project1Img from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_1274_3cbd9f8484ddf54394b89f0e7fd83172-uncropped_scaled_within_1536_1152.jpg';
-import project1Detail1 from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_5_hero.png';
-import project1Detail2 from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_672_214d2582741dfee4e4ab1c5544acff03-cc_ft_1152.jpg';
-import greystoneExt from '../../assets/Greystone 3981 NW 63rd/14__mg_1984.jpg';
-import greystoneDetail1 from '../../assets/Greystone 3981 NW 63rd/10__mg_1942.jpg';
-import greystoneDetail2 from '../../assets/Greystone 3981 NW 63rd/12__mg_1975.jpg';
+import heroImg from '/assets/images/hero/hero-past-project.jpg';
+import project1Img from '/assets/images/pages/past-projects/project-1/thumbnail.jpg';
+import project1Detail1 from '/assets/images/pages/past-projects/project-1/detail-1.jpg';
+import project1Detail2 from '/assets/images/pages/past-projects/project-1/detail-2.jpg';
+import greystoneExt from '/assets/images/pages/past-projects/project-2/thumbnail.png';
+import greystoneDetail1 from '/assets/images/pages/past-projects/project-2/detail-1.png';
+import greystoneDetail2 from '/assets/images/pages/past-projects/project-2/detail-2.png';
 
 const PROJECTS = [
   {
@@ -58,15 +58,10 @@ export default function PastProjects() {
   const heroRef = useRef(null);
   const projectsRef = useRef(null);
   const cardsRef = useRef([]);
-  // v1.0: two separate "active" states so the card can FADE back in during
-  // the close morph (otherwise the card spot stays blank for ~300ms after
-  // the overlay unmounts).
-  //   • activeIdx     — controls whether the overlay is mounted.
-  //   • visibleHideIdx — controls the card's opacity; cleared the moment
-  //                      close starts, while the overlay is still morphing.
+  // v1.4: the card ⇄ fullscreen morph (GSAP Flip) has been removed. Clicking a
+  // card simply mounts the detail overlay, which slides up from the bottom of
+  // the screen (and back down on close). Only one piece of state is needed now.
   const [activeIdx, setActiveIdx] = useState(null);
-  const [visibleHideIdx, setVisibleHideIdx] = useState(null);
-  const [cardRect, setCardRect] = useState(null);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -132,34 +127,8 @@ export default function PastProjects() {
       </span>
     ));
 
-  // v1.1: stagger the click sequence so the card's text fades out FIRST,
-  // then the overlay mounts and morphs. The 300ms delay matches the card's
-  // opacity transition duration — the user sees the title/info finish
-  // fading before the box starts expanding.
-  const CARD_FADE_MS = 300;
-  const handleCardClick = (i) => {
-    const el = cardsRef.current[i];
-    if (el) {
-      const r = el.getBoundingClientRect();
-      setCardRect({ top: r.top, left: r.left, width: r.width, height: r.height });
-    }
-    // Step 1: kick off the fade-out immediately.
-    setVisibleHideIdx(i);
-    // Step 2: wait one fade-cycle, then mount the overlay → morph begins.
-    setTimeout(() => setActiveIdx(i), CARD_FADE_MS);
-  };
-
-  // Closing is handled inside the overlay (so it can reverse-animate before
-  // the parent unmounts it). It calls `onCloseStart` the moment the user
-  // clicks X (so the card can start fading back in WHILE the overlay morphs
-  // back) and `onClose` once the morph completes (final unmount).
-  const handleCloseStart = () => {
-    setVisibleHideIdx(null);
-  };
-  const handleCloseDetail = () => {
-    setActiveIdx(null);
-    setCardRect(null);
-  };
+  const handleCardClick = (i) => setActiveIdx(i);
+  const handleCloseDetail = () => setActiveIdx(null);
 
   return (
     <>
@@ -188,58 +157,32 @@ export default function PastProjects() {
       {/* ============== PROJECT CARDS ============== */}
       <section ref={projectsRef} className="relative w-full bg-deep py-16 md:py-24">
         <div className="max-w-[1780px] mx-auto px-4 md:px-12 flex flex-col gap-10 md:gap-14">
-          {PROJECTS.map((p, i) => {
-            const isHidden = visibleHideIdx === i;
-            return (
+          {PROJECTS.map((p, i) => (
             <button
               key={p.title}
               type="button"
               ref={(el) => (cardsRef.current[i] = el)}
               onClick={() => handleCardClick(i)}
               className="project-card group relative rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-black/40 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/60"
-              // v1.2: opacity is NO LONGER applied to the whole card. The
-              // image must stay visible during the click → morph hand-off so
-              // it reads as one continuous element. Only `.project-text` and
-              // the two readability gradients fade out (handled inline below).
-              style={{
-                pointerEvents: isHidden ? 'none' : 'auto',
-              }}
             >
               {/* Image — v0.9 (mobile): taller aspect (4/5) on phones so the
                   overlaid text has room and the top of the title doesn't get
                   clipped against the project image edge.
                   v1.1: hover state simply FADES OUT the two readability
                   gradients (top-up + left-right) so the raw image shows
-                  through. No tint, no brightness filter — just the image.
-                  v1.2: those same gradients ALSO fade on click (driven by
-                  `isHidden`) so the morph hand-off is gradient-free, while
-                  the image itself stays fully visible. */}
+                  through. No tint, no brightness filter — just the image. */}
               <div className="relative aspect-[4/5] md:aspect-[16/8] overflow-hidden">
                 <img
                   src={p.image}
                   alt={`${p.title} — exterior view`}
                   className="project-img absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0"
-                  style={{ opacity: isHidden ? 0 : undefined }}
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0"
-                  style={{ opacity: isHidden ? 0 : undefined }}
-                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0" />
               </div>
 
-              {/* Content overlay (no "View details" button).
-                  v1.2: this is the ONLY layer that fades on click — the image
-                  underneath stays fully visible for the morph hand-off. */}
-              <div
-                className="project-text absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:p-16 text-white pointer-events-none"
-                style={{
-                  opacity: isHidden ? 0 : 1,
-                  transition: 'opacity 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                }}
-              >
+              {/* Content overlay (no "View details" button). */}
+              <div className="project-text absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:p-16 text-white pointer-events-none">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold/90 mb-4">
                   <MapPin size={14} className="opacity-80" />
                   <span>Gainesville, FL</span>
@@ -264,8 +207,7 @@ export default function PastProjects() {
                 </div>
               </div>
             </button>
-            );
-          })}
+          ))}
         </div>
       </section>
 
@@ -273,8 +215,6 @@ export default function PastProjects() {
       {activeIdx !== null && (
         <DetailOverlay
           project={PROJECTS[activeIdx]}
-          startRect={cardRect}
-          onCloseStart={handleCloseStart}
           onClose={handleCloseDetail}
         />
       )}
@@ -282,125 +222,40 @@ export default function PastProjects() {
   );
 }
 
-// v0.6: the entire overlay container is what morphs — from the card's rect to
-// fullscreen. Once it's expanded, the overlay becomes a normal scrollable
-// container with the hero image at the top, so the user can scroll the whole
-// thing (image + content) instead of just the lower content.
-function DetailOverlay({ project, startRect, onCloseStart, onClose }) {
-  const overlayRef  = useRef(null);
-  const closeBtnRef = useRef(null);
-  const closing     = useRef(false);
+// v1.4: The overlay slides UP from the bottom of the viewport on open and back
+// DOWN on close — the old GSAP Flip card-morph has been retired. The overlay is
+// a normal scrollable container with an opaque backdrop, so nothing needs to be
+// matched or snapshotted; it simply translates into place.
+function DetailOverlay({ project, onClose }) {
+  const overlayRef = useRef(null);
+  const closing    = useRef(false);
 
-  // Open: morph the overlay box from card rect -> fullscreen, then unlock scroll.
-  // v1.0: the close button is animated in TANDEM with the morph — starting
-  // at the card's top-left corner (24px inset) and tweening to the viewport's
-  // top-left corner, with opacity fading in.
+  // Open: slide the whole overlay up from below the fold, with a gentle
+  // hero-image settle so it doesn't feel flat.
   useEffect(() => {
-    if (!overlayRef.current || !startRect) return;
     const el = overlayRef.current;
-    const r  = startRect;
+    if (!el) return;
+    const ctx = gsap.context(() => {
+      gsap.set(el, { yPercent: 100, autoAlpha: 1 });
+      gsap.to(el, { yPercent: 0, duration: 0.7, ease: 'power3.out' });
+      gsap.from('.detail-hero-img', { scale: 1.12, duration: 1.6, ease: 'power2.out' });
+    }, el);
+    return () => ctx.revert();
+  }, []);
 
-    gsap.set(el, {
-      position: 'fixed',
-      top:    r.top,
-      left:   r.left,
-      width:  r.width,
-      height: r.height,
-      borderRadius: '2.5rem',
-      overflow: 'hidden',
-      autoAlpha: 1,
-    });
-
-    if (closeBtnRef.current) {
-      gsap.set(closeBtnRef.current, {
-        position: 'fixed',
-        top:  r.top  + 24,
-        left: r.left + 24,
-        opacity: 0,
-      });
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        // Hand control to native scrolling now that we're fullscreen.
-        if (overlayRef.current) overlayRef.current.style.overflowY = 'auto';
-      },
-    });
-
-    tl.to(el, {
-      top: 0,
-      left: 0,
-      width:  '100vw',
-      height: '100vh',
-      borderRadius: 0,
-      duration: 0.75,
-      ease: 'power3.inOut',
-    }, 0);
-
-    if (closeBtnRef.current) {
-      tl.to(closeBtnRef.current, {
-        top:  24,
-        left: 24,
-        duration: 0.75,
-        ease: 'power3.inOut',
-      }, 0);
-      tl.to(closeBtnRef.current, {
-        opacity: 1,
-        duration: 0.4,
-        ease: 'power2.out',
-      }, 0.35);
-    }
-  }, [startRect]);
-
-  // v0.9 / v1.0: close reverses the open morph — the fullscreen overlay
-  // shrinks back into the original card's rect (border-radius eases back
-  // in) and the close button tweens from the viewport corner BACK to the
-  // card's top-left corner, fading out as it goes. Body scroll is locked
-  // while the overlay is open, so `startRect` is still accurate relative
-  // to the viewport.
+  // Close: slide it back down, then unmount.
   const handleClose = () => {
     if (closing.current) return;
     closing.current = true;
-    // v1.0: fire onCloseStart immediately so the parent can begin fading the
-    // underlying card back in WHILE the overlay morphs back (avoids the
-    // blank-slot flash after unmount).
-    onCloseStart?.();
     const el = overlayRef.current;
-    if (!el || !startRect) {
-      onClose();
-      return;
-    }
-    // Lock further scrolling and snap the inner scroll back to the top so the
-    // hero image is what's visible while the overlay shrinks.
+    if (!el) { onClose(); return; }
     el.style.overflowY = 'hidden';
-    el.scrollTop = 0;
-
-    const r = startRect;
-    const tl = gsap.timeline({ onComplete: onClose });
-
-    tl.to(el, {
-      top:    r.top,
-      left:   r.left,
-      width:  r.width,
-      height: r.height,
-      borderRadius: '2.5rem',
-      duration: 0.7,
-      ease: 'power3.inOut',
-    }, 0);
-
-    if (closeBtnRef.current) {
-      tl.to(closeBtnRef.current, {
-        top:  r.top  + 24,
-        left: r.left + 24,
-        duration: 0.7,
-        ease: 'power3.inOut',
-      }, 0);
-      tl.to(closeBtnRef.current, {
-        opacity: 0,
-        duration: 0.4,
-        ease: 'power2.in',
-      }, 0);
-    }
+    gsap.to(el, {
+      yPercent: 100,
+      duration: 0.5,
+      ease: 'power3.in',
+      onComplete: onClose,
+    });
   };
 
   // Esc-to-close
@@ -413,23 +268,18 @@ function DetailOverlay({ project, startRect, onCloseStart, onClose }) {
   return (
     <div
       ref={overlayRef}
-      className="detail-overlay z-[100] text-white bg-deep"
+      className="detail-overlay fixed inset-0 z-[100] text-white bg-deep overflow-y-auto"
       role="dialog"
       aria-modal="true"
       style={{ opacity: 0 }}
     >
-      {/* Close button — v1.0: gsap drives its top/left/opacity so it tweens
-          FROM the card's top-left corner TO the viewport's top-left corner
-          alongside the overlay morph, then reverses on close. Position is
-          fixed throughout so it doesn't scroll away while the overlay is
-          expanded. */}
+      {/* Close button — top left, stays fixed within the overlay while it scrolls */}
       <button
-        ref={closeBtnRef}
         type="button"
         onClick={handleClose}
         aria-label="Close project details"
         className="
-          close-btn z-[120]
+          fixed top-6 left-6 md:top-8 md:left-8 z-[120]
           inline-flex items-center justify-center
           w-12 h-12 md:w-14 md:h-14 rounded-full
           bg-white/10 hover:bg-white text-white hover:text-deep
@@ -438,36 +288,37 @@ function DetailOverlay({ project, startRect, onCloseStart, onClose }) {
           hover:scale-[1.08] hover:-translate-y-[2px]
           shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)]
         "
-        style={{ position: 'fixed', opacity: 0 }}
       >
         <X size={22} strokeWidth={2.2} />
       </button>
 
-      {/* Hero — flows with the rest of the overlay so it scrolls along */}
-      <section className="relative w-full h-[75vh] md:h-[85vh] overflow-hidden">
+      {/* Hero */}
+      <section className="relative z-10 w-full h-[75vh] md:h-[85vh] overflow-hidden">
         <img
           src={project.image}
           alt={`${project.title} — hero`}
-          className="w-full h-full object-cover"
+          className="detail-hero-img w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-deep via-black/30 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 px-6 md:px-16 lg:px-24 pb-10 md:pb-16">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold/90 mb-4">
-            <MapPin size={14} className="opacity-80" />
-            <span>Gainesville, FL</span>
-            <span className="opacity-50">·</span>
-            <span>2025</span>
-            <span className="opacity-50">·</span>
-            <span>Delivered</span>
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-t from-deep via-black/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 px-6 md:px-16 lg:px-24 pb-10 md:pb-16">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold/90 mb-4">
+              <MapPin size={14} className="opacity-80" />
+              <span>Gainesville, FL</span>
+              <span className="opacity-50">·</span>
+              <span>2025</span>
+              <span className="opacity-50">·</span>
+              <span>Delivered</span>
+            </div>
+            <h1 className="font-display font-medium text-white text-[clamp(2rem,6vw,6rem)] leading-[0.95] tracking-tight">
+              {project.title}
+            </h1>
           </div>
-          <h1 className="font-display font-medium text-white text-[clamp(2rem,6vw,6rem)] leading-[0.95] tracking-tight">
-            {project.title}
-          </h1>
         </div>
       </section>
 
       {/* Body content — sits below the hero, scrolls naturally with it */}
-      <section className="max-w-[1480px] mx-auto px-6 md:px-16 lg:px-24 py-16 md:py-24">
+      <section className="relative z-10 max-w-[1480px] mx-auto px-6 md:px-16 lg:px-24 py-16 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
           <div className="md:col-span-7 font-sans text-white/85 text-lg md:text-xl leading-[1.7] space-y-6">
             <p>{project.detailBody}</p>

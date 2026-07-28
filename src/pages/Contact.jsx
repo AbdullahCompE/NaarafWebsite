@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { Mail, Phone, ArrowUpRight, X, MapPin } from 'lucide-react';
-import doorImg from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_986_a201ffbf33d8f69540dc8f921d00e929-uncropped_scaled_within_1344_1008.jpg';
+import doorImg from '../../assets/1001-sw-120th-dr/entrance.jpg';
 
 // v1.1: layouts now diverge between desktop and mobile (both render below;
 // CSS picks the right one). Both fit on screen WITHOUT scrolling.
@@ -20,12 +20,20 @@ import doorImg from '../../assets/1001 SW 120th Dr, Gainesville, FL 32607/imgi_9
 const PANEL_BG = '#1F2D1E';
 
 export default function Contact({ onClose }) {
-  const wrapRef    = useRef(null);
-  const closing    = useRef(false);
+  const wrapRef     = useRef(null);
+  const backdropRef = useRef(null);
+  const closing     = useRef(false);
 
   const handleClose = () => {
     if (closing.current) return;
     closing.current = true;
+    // Blur + tint fade back out as the panel slides down.
+    gsap.to(backdropRef.current, {
+      '--cn-blur': 0,
+      backgroundColor: 'rgba(0,0,0,0)',
+      duration: 0.4,
+      ease: 'power2.in',
+    });
     gsap.to(wrapRef.current, {
       yPercent: 100,
       duration: 0.5,
@@ -36,11 +44,24 @@ export default function Contact({ onClose }) {
 
   useEffect(() => {
     let ctx = gsap.context(() => {
+      // Panel slides up from the bottom.
       gsap.set(wrapRef.current, { yPercent: 100, autoAlpha: 1 });
       gsap.to(wrapRef.current, {
         yPercent: 0,
         duration: 0.7,
         ease: 'power3.out',
+      });
+
+      // Backdrop starts fully transparent + un-blurred (the page behind shows
+      // through sharply); the blur + a faint tint fade in as the slide-up
+      // finishes (delay ≈ panel slide duration).
+      gsap.set(backdropRef.current, { '--cn-blur': 0, backgroundColor: 'rgba(0,0,0,0)' });
+      gsap.to(backdropRef.current, {
+        '--cn-blur': 16,
+        backgroundColor: 'rgba(0,0,0,0.35)',
+        duration: 0.6,
+        ease: 'power2.out',
+        delay: 0.55,
       });
 
       gsap.from('.cn-image', {
@@ -88,13 +109,28 @@ export default function Contact({ onClose }) {
 
   return (
     <div
-      ref={wrapRef}
-      className="fixed inset-0 z-[100] bg-deep text-white overflow-hidden"
+      className="fixed inset-0 z-[100] text-white overflow-hidden"
       role="dialog"
       aria-modal="true"
-      style={{ opacity: 0 }}
     >
-      {/* Close button — top left */}
+      {/* Backdrop — starts transparent + un-blurred (the page behind shows
+          through sharply), then a blur + faint tint animate in as the panel
+          finishes sliding up. Blur amount is a GSAP-animated CSS variable so
+          it can tween smoothly. */}
+      <div
+        ref={backdropRef}
+        className="absolute inset-0 z-0"
+        style={{
+          '--cn-blur': 0,
+          backdropFilter: 'blur(calc(var(--cn-blur, 0) * 1px))',
+          WebkitBackdropFilter: 'blur(calc(var(--cn-blur, 0) * 1px))',
+          backgroundColor: 'rgba(0,0,0,0)',
+        }}
+      />
+
+      {/* Sliding panel — everything below rides the slide-up transform. */}
+      <div ref={wrapRef} className="absolute inset-0 z-10" style={{ opacity: 0 }}>
+        {/* Close button — top left */}
       <button
         type="button"
         onClick={handleClose}
@@ -220,6 +256,7 @@ export default function Contact({ onClose }) {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
