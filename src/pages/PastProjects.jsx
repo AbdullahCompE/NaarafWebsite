@@ -1,55 +1,57 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { MapPin, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MapPin, X } from "lucide-react";
 
-import heroImg from '/assets/images/hero/hero-past-project.jpg';
-import project1Img from '/assets/images/pages/past-projects/project-1/thumbnail.jpg';
-import project1Detail1 from '/assets/images/pages/past-projects/project-1/detail-1.jpg';
-import project1Detail2 from '/assets/images/pages/past-projects/project-1/detail-2.jpg';
-import greystoneExt from '/assets/images/pages/past-projects/project-2/thumbnail.png';
-import greystoneDetail1 from '/assets/images/pages/past-projects/project-2/detail-1.png';
-import greystoneDetail2 from '/assets/images/pages/past-projects/project-2/detail-2.png';
+import heroImg from "/assets/images/hero/hero-past-project.jpg";
+import project1Img from "/assets/images/pages/past-projects/project-1/thumbnail.jpg";
+import project1Detail1 from "/assets/images/pages/past-projects/project-1/detail-1.jpg";
+import project1Detail2 from "/assets/images/pages/past-projects/project-1/detail-2.jpg";
+import greystoneExt from "/assets/images/pages/past-projects/project-2/thumbnail.png";
+import greystoneDetail1 from "/assets/images/pages/past-projects/project-2/detail-1.png";
+import greystoneDetail2 from "/assets/images/pages/past-projects/project-2/detail-2.png";
 
 const PROJECTS = [
   {
-    title: '1001 SW 120th Dr',
-    city: 'Gainesville, FL',
-    year: '2025',
-    status: 'Delivered',
+    title: "1001 SW 120th Dr",
+    city: "Gainesville, FL",
+    year: "2025",
+    status: "Delivered",
     bedrooms: 4,
     bathrooms: 3,
-    area: '3,860 sq ft',
+    area: "3,860 sq ft",
     image: project1Img,
-    accent: 'A modern single-family residence on a sprawling lot — designed for natural light, family rhythm, and effortless entertaining.',
+    accent:
+      "A modern single-family residence on a sprawling lot — designed for natural light, family rhythm, and effortless entertaining.",
     detailBody:
       'Set on more than an acre of mature oak canopy, this four-bedroom residence was drawn around a central great room that opens onto a covered lanai. The kitchen anchors family life — quartzite counters, custom rift-cut white oak cabinetry, and a 60" professional range tucked behind a hidden scullery. The primary suite occupies its own quiet wing with a spa-grade bath, dual closets, and direct pool access.',
     gallery: [project1Detail1, project1Detail2],
     spec: [
-      { label: 'Lot', value: '1.2 acres' },
-      { label: 'Garage', value: '3-car attached' },
-      { label: 'Pool', value: 'Saltwater, gas-heated' },
-      { label: 'Delivered', value: 'Q2 2025' },
+      { label: "Lot", value: "1.2 acres" },
+      { label: "Garage", value: "3-car attached" },
+      { label: "Pool", value: "Saltwater, gas-heated" },
+      { label: "Delivered", value: "Q2 2025" },
     ],
   },
   {
-    title: 'Greystone',
-    city: 'Gainesville, FL',
-    year: '2025',
-    status: 'Delivered',
+    title: "Greystone",
+    city: "Gainesville, FL",
+    year: "2025",
+    status: "Delivered",
     bedrooms: 5,
     bathrooms: 4,
-    area: '4,420 sq ft',
+    area: "4,420 sq ft",
     image: greystoneExt,
-    accent: 'Architect-led custom home with art-inspired interiors, an open-plan kitchen, and gallery-quality finishes throughout.',
+    accent:
+      "Architect-led custom home with art-inspired interiors, an open-plan kitchen, and gallery-quality finishes throughout.",
     detailBody:
-      'Greystone is a five-bedroom custom home designed in close partnership with its owners — collectors who wanted the architecture to recede so their art could lead. Limewashed plaster walls, white oak floors, and an oversized double-island kitchen create a quiet, museum-like calm. A wing of guest suites doubles as a private gallery for rotating works.',
+      "Greystone is a five-bedroom custom home designed in close partnership with its owners — collectors who wanted the architecture to recede so their art could lead. Limewashed plaster walls, white oak floors, and an oversized double-island kitchen create a quiet, museum-like calm. A wing of guest suites doubles as a private gallery for rotating works.",
     gallery: [greystoneDetail1, greystoneDetail2],
     spec: [
-      { label: 'Lot', value: '0.9 acres' },
-      { label: 'Garage', value: '2-car detached' },
-      { label: 'Pool', value: 'Reflecting, lap-style' },
-      { label: 'Delivered', value: 'Q1 2025' },
+      { label: "Lot", value: "0.9 acres" },
+      { label: "Garage", value: "2-car detached" },
+      { label: "Pool", value: "Reflecting, lap-style" },
+      { label: "Delivered", value: "Q1 2025" },
     ],
   },
 ];
@@ -65,39 +67,47 @@ export default function PastProjects() {
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.from('.hero-bg-img', { scale: 1.18, duration: 2.6, ease: 'power2.out' }, 0)
-        .from('.pp-eyebrow', { y: 22, opacity: 0, duration: 1.0 }, 0.3)
-        .from('.pp-title .word', { y: 90, opacity: 0, duration: 1.1, stagger: 0.05 }, 0.45)
-        .from('.pp-sub', { y: 20, opacity: 0, duration: 0.9 }, 0.85);
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(
+        ".hero-bg-img",
+        { scale: 1.18, duration: 2.6, ease: "power2.out" },
+        0,
+      )
+        .from(".pp-eyebrow", { y: 22, opacity: 0, duration: 1.0 }, 0.3)
+        .from(
+          ".pp-title .word",
+          { y: 90, opacity: 0, duration: 1.1, stagger: 0.05 },
+          0.45,
+        )
+        .from(".pp-sub", { y: 20, opacity: 0, duration: 0.9 }, 0.85);
     });
     return () => ctx.revert();
   }, []);
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      const cards = projectsRef.current.querySelectorAll('.project-card');
+      const cards = projectsRef.current.querySelectorAll(".project-card");
       cards.forEach((card) => {
-        gsap.from(card.querySelector('.project-img'), {
+        gsap.from(card.querySelector(".project-img"), {
           scale: 1.12,
           duration: 1.4,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: card, start: 'top 80%' },
+          ease: "power2.out",
+          scrollTrigger: { trigger: card, start: "top 80%" },
         });
-        gsap.from(card.querySelectorAll('.project-text > *'), {
+        gsap.from(card.querySelectorAll(".project-text > *"), {
           y: 30,
           opacity: 0,
           duration: 0.9,
           stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 75%' },
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 75%" },
         });
-        gsap.from(card.querySelector('.project-meta'), {
+        gsap.from(card.querySelector(".project-meta"), {
           y: 20,
           opacity: 0,
           duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 70%' },
+          ease: "power3.out",
+          scrollTrigger: { trigger: card, start: "top 70%" },
         });
       });
     });
@@ -106,22 +116,21 @@ export default function PastProjects() {
 
   // Toggle navbar visibility + body scroll lock whenever a card is expanded.
   useEffect(() => {
-    const rail = document.getElementById('nav-rail');
+    const rail = document.getElementById("nav-rail");
     if (activeIdx !== null) {
-      rail?.classList.add('nav-hidden');
-      document.body.style.overflow = 'hidden';
+      rail?.classList.add("nav-hidden");
+      document.body.style.overflow = "hidden";
     } else {
-      rail?.classList.remove('nav-hidden');
-      document.body.style.overflow = '';
+      rail?.classList.remove("nav-hidden");
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [activeIdx]);
 
-
   const splitWords = (s) =>
-    s.split(' ').map((w, i) => (
+    s.split(" ").map((w, i) => (
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
       </span>
@@ -135,9 +144,16 @@ export default function PastProjects() {
       {/* ============== HERO ============== */}
       {/* v0.9 (mobile): hero is shorter on phones (~70svh) so the gallery
           arrives sooner. Desktop keeps the full 100svh. */}
-      <section ref={heroRef} className="relative w-full min-h-[70svh] md:min-h-[100svh] overflow-hidden bg-deep">
+      <section
+        ref={heroRef}
+        className="relative w-full min-h-[70svh] md:min-h-[100svh] overflow-hidden bg-deep"
+      >
         <div className="absolute inset-0 z-0">
-          <img src={heroImg} alt="Aerial view of past ABR projects in Gainesville" className="hero-bg-img w-full h-full object-cover" />
+          <img
+            src={heroImg}
+            alt="Aerial view of past ABR projects in Gainesville"
+            className="hero-bg-img w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/55 to-deep" />
         </div>
 
@@ -146,16 +162,20 @@ export default function PastProjects() {
             Portfolio &nbsp;·&nbsp; Built &amp; delivered
           </p>
           <h1 className="pp-title font-sans font-bold uppercase text-white text-[clamp(3rem,11vw,9rem)] leading-[0.92] tracking-tight">
-            {splitWords('Our past projects')}
+            {splitWords("Our past projects")}
           </h1>
           <p className="pp-sub mt-6 max-w-2xl font-sans text-white/85 text-lg md:text-xl leading-relaxed">
-            A quiet portfolio of completed luxury homes — each built around the lives of the families that now call them home.
+            A quiet portfolio of completed luxury homes — each built around the
+            lives of the families that now call them home.
           </p>
         </div>
       </section>
 
       {/* ============== PROJECT CARDS ============== */}
-      <section ref={projectsRef} className="relative w-full bg-deep py-16 md:py-24">
+      <section
+        ref={projectsRef}
+        className="relative w-full bg-deep py-16 md:py-24"
+      >
         <div className="max-w-[1780px] mx-auto px-4 md:px-12 flex flex-col gap-10 md:gap-14">
           {PROJECTS.map((p, i) => (
             <button
@@ -177,8 +197,8 @@ export default function PastProjects() {
                   alt={`${p.title} — exterior view`}
                   className="project-img absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-0" />
+                <div className="absolute inset-0 opacity-80 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-100" />
+                <div className="absolute inset-0 opacity-80 bg-gradient-to-r from-black/35 to-transparent transition-opacity duration-300 ease-out group-hover:opacity-100" />
               </div>
 
               {/* Content overlay (no "View details" button). */}
@@ -228,7 +248,7 @@ export default function PastProjects() {
 // matched or snapshotted; it simply translates into place.
 function DetailOverlay({ project, onClose }) {
   const overlayRef = useRef(null);
-  const closing    = useRef(false);
+  const closing = useRef(false);
 
   // Open: slide the whole overlay up from below the fold, with a gentle
   // hero-image settle so it doesn't feel flat.
@@ -237,8 +257,12 @@ function DetailOverlay({ project, onClose }) {
     if (!el) return;
     const ctx = gsap.context(() => {
       gsap.set(el, { yPercent: 100, autoAlpha: 1 });
-      gsap.to(el, { yPercent: 0, duration: 0.7, ease: 'power3.out' });
-      gsap.from('.detail-hero-img', { scale: 1.12, duration: 1.6, ease: 'power2.out' });
+      gsap.to(el, { yPercent: 0, duration: 0.7, ease: "power3.out" });
+      gsap.from(".detail-hero-img", {
+        scale: 1.12,
+        duration: 1.6,
+        ease: "power2.out",
+      });
     }, el);
     return () => ctx.revert();
   }, []);
@@ -248,21 +272,26 @@ function DetailOverlay({ project, onClose }) {
     if (closing.current) return;
     closing.current = true;
     const el = overlayRef.current;
-    if (!el) { onClose(); return; }
-    el.style.overflowY = 'hidden';
+    if (!el) {
+      onClose();
+      return;
+    }
+    el.style.overflowY = "hidden";
     gsap.to(el, {
       yPercent: 100,
       duration: 0.5,
-      ease: 'power3.in',
+      ease: "power3.in",
       onComplete: onClose,
     });
   };
 
   // Esc-to-close
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') handleClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const onKey = (e) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -322,7 +351,9 @@ function DetailOverlay({ project, onClose }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
           <div className="md:col-span-7 font-sans text-white/85 text-lg md:text-xl leading-[1.7] space-y-6">
             <p>{project.detailBody}</p>
-            <p className="text-white/65 text-base md:text-lg">{project.accent}</p>
+            <p className="text-white/65 text-base md:text-lg">
+              {project.accent}
+            </p>
           </div>
 
           <aside className="md:col-span-5 border-t md:border-t-0 md:border-l border-white/15 pt-8 md:pt-0 md:pl-10">
@@ -344,7 +375,11 @@ function DetailOverlay({ project, onClose }) {
         <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {project.gallery.map((src, i) => (
             <div key={i} className="overflow-hidden aspect-[4/3]">
-              <img src={src} alt={`${project.title} — detail ${i + 1}`} className="w-full h-full object-cover" />
+              <img
+                src={src}
+                alt={`${project.title} — detail ${i + 1}`}
+                className="w-full h-full object-cover"
+              />
             </div>
           ))}
         </div>
@@ -356,7 +391,9 @@ function DetailOverlay({ project, onClose }) {
 function Stat({ label, value }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-white font-sans text-base md:text-lg font-semibold tracking-normal normal-case">{value}</span>
+      <span className="text-white font-sans text-base md:text-lg font-semibold tracking-normal normal-case">
+        {value}
+      </span>
       <span className="text-white/55 text-[10px] md:text-[11px]">{label}</span>
     </div>
   );
@@ -365,8 +402,12 @@ function Stat({ label, value }) {
 function SpecItem({ label, value }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-display text-white text-2xl md:text-3xl leading-tight">{value}</span>
-      <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/55">{label}</span>
+      <span className="font-display text-white text-2xl md:text-3xl leading-tight">
+        {value}
+      </span>
+      <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/55">
+        {label}
+      </span>
     </div>
   );
 }

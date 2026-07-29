@@ -15,6 +15,17 @@
   <body class="bg-deep text-white font-sans overflow-x-hidden antialiased">
     <div id="root"></div>
 
+    <!-- Boot splash: an inline-styled cover painted on the very first frame,
+         before the JS bundle loads and React mounts the intro shutter. This
+         prevents the dark page background from flashing before the shutter
+         appears. Its color MUST match the shutter (--transition-grid in
+         src/index.css). IntroProvider removes it on mount, handing off to the
+         real shutter seamlessly. -->
+    <div
+      id="boot-splash"
+      style="position: fixed; inset: 0; z-index: 300; background-color: #f2f0e6;"
+    ></div>
+
     <!-- Global Noise Overlay -->
     <svg
       style="

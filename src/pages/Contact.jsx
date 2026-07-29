@@ -65,6 +65,7 @@ export default function Contact({ onClose }) {
       });
 
       gsap.from('.cn-image', {
+        opacity:0,
         scale: 1.14,
         duration: 1.6,
         ease: 'power2.out',

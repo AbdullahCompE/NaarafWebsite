@@ -113,3 +113,52 @@
   0%   { opacity: 0.8; transform: scale(0.8); }
   100% { opacity: 0; transform: scale(1.5); }
 }
+
+
+
+
+
+
+/* Begin shutter animation css */
+:root {
+  --transition-grid: #010101; /* the shutter color */
+} 
+/* 133630 */
+
+.transition-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.transition-block {
+  position: absolute;
+  background-color: var(--transition-grid);
+  will-change: transform;
+}
+
+/* First-load intro shutter — sits above route transitions and is solid on
+   first paint so content never flashes before it's ready. */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--transition-grid);
+}
+
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.intro-block {
+  position: absolute;
+  background-color: var(--transition-grid);
+  will-change: transform;
+}

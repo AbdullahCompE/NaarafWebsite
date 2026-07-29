@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
@@ -17,14 +17,22 @@ import zoom5 from "/assets/images/pages/home/zoom/zoom-5.png";
 import zoom6 from "/assets/images/pages/home/zoom/zoom-6.png";
 
 // Greystone interior photos
-import grey10 from "/assets/images/pages/home/interior-1.jpg";
-import grey12 from "/assets/images/pages/home/interior-2.jpg";
-import grey15 from "/assets/images/pages/home/interior-3.jpg";
-import grey2 from "/assets/images/pages/home/interior-4.jpg";
+import grey12 from "/assets/images/pages/home/section_2_1.jpg";
+import grey15 from "/assets/images/pages/home/section_2_2.jpg";
+import grey2 from "/assets/images/pages/home/section_2_3.jpg";
+
+// fourth section
+import grey10 from "/assets/images/pages/home/section_3.jpg";
+
 
 // 1001 SW house photos for the story scroll section
-import house1 from "/assets/images/pages/past-projects/project-1/thumbnail.jpg";
-import house2 from "/assets/images/pages/past-projects/project-1/detail-2.jpg";
+import house1 from "/assets/images/pages/home/section_5_1_1.jpg";
+import house2 from "/assets/images/pages/home/section_5_1_2.jpg";
+import house3 from "/assets/images/pages/home/section_5_2_1.jpg";
+import house4 from "/assets/images/pages/home/section_5_2_2.jpg";
+import house5 from "/assets/images/pages/home/section_5_3_1.jpg";
+import house6 from "/assets/images/pages/home/section_5_3_2.jpg";
+
 
 const ZOOM_IMAGES = [zoom1, zoom2, zoom3, zoom4, zoom5, zoom6];
 
@@ -33,40 +41,27 @@ const STORY = [
     title: "From design",
     titleItalic: "to blueprint",
     body: "Every home begins with a long conversation. We translate the way you live into a precise, build-ready set of plans.",
-    big: grey10,
-    small: grey2,
+    big: house1,
+    small: house2,
   },
   {
     title: "Crafted",
     titleItalic: "on site",
     body: "Hand-selected materials, master tradespeople, and a project lead who walks the site with you, week after week.",
-    big: grey12,
-    small: grey15,
+    big: house3,
+    small: house4,
   },
   {
     title: "Delivered",
     titleItalic: "with care",
     body: "A final walkthrough, an unhurried handover, and a relationship that continues long after the keys change hands.",
-    big: house1,
-    small: house2,
+    big: house5,
+    small: house6,
   },
 ];
 
 // Number of horizontal slices for the big-image "cut up" reveal in section 5.
 const STORY_SLICES = 5;
-
-// Every image the home page uses — the preloader waits on all of these before
-// any entrance animation is allowed to play.
-const HOME_IMAGES = [
-  plantImg,
-  ...ZOOM_IMAGES,
-  grey10,
-  grey12,
-  grey15,
-  grey2,
-  house1,
-  house2,
-];
 
 export default function Home({ navigate }) {
   const heroRef = useRef(null);
@@ -75,61 +70,8 @@ export default function Home({ navigate }) {
   const visionRef = useRef(null);
   const storyRef = useRef(null);
 
-  // ===== Temporary preloader =====
-  // A plain black "Loading" screen that holds back every entrance animation
-  // until the home imagery has decoded. NOTE: intentionally minimal — a proper
-  // preloader will replace this later.
-  const [assetsReady, setAssetsReady] = useState(false);
-  const [showLoader, setShowLoader] = useState(true);
-
-  // Preload all home images, then flip `assetsReady`. A safety timeout makes
-  // sure we never hang if an asset stalls or fails.
-  useEffect(() => {
-    let loaded = 0;
-    let cancelled = false;
-    const done = () => {
-      if (!cancelled) setAssetsReady(true);
-    };
-    if (!HOME_IMAGES.length) {
-      done();
-      return;
-    }
-    HOME_IMAGES.forEach((src) => {
-      const img = new Image();
-      const tick = () => {
-        loaded += 1;
-        if (loaded >= HOME_IMAGES.length) done();
-      };
-      img.onload = tick;
-      img.onerror = tick;
-      img.src = src;
-    });
-    const fallback = setTimeout(done, 8000);
-    return () => {
-      cancelled = true;
-      clearTimeout(fallback);
-    };
-  }, []);
-
-  // Lock scroll while the loader is up.
-  useEffect(() => {
-    document.body.style.overflow = showLoader ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [showLoader]);
-
-  // Once ready: reset to the top, then unmount the loader after it fades out.
-  useEffect(() => {
-    if (!assetsReady) return;
-    window.scrollTo(0, 0);
-    const t = setTimeout(() => setShowLoader(false), 550); // matches fade duration
-    return () => clearTimeout(t);
-  }, [assetsReady]);
-
   // ===== Hero entrance =====
   useEffect(() => {
-    if (!assetsReady) return;
     let ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(
@@ -146,7 +88,7 @@ export default function Home({ navigate }) {
         .from(".hero-cta", { y: 20, opacity: 0, duration: 0.8 }, 0.8);
     });
     return () => ctx.revert();
-  }, [assetsReady]);
+  }, []);
 
   // ===== From the Heart of Florida — auto-play zoom-out stack =====
   // First transition (1 → 2) is triggered by scroll; the rest auto-play.
@@ -154,7 +96,6 @@ export default function Home({ navigate }) {
   // animation feels snappier the further into it you get.
   // Every layer slides in from the TOP downward.
   useEffect(() => {
-    if (!assetsReady) return;
     let ctx = gsap.context(() => {
       const layers = gsap.utils.toArray(".zoom-layer");
       const title = ".heart-title";
@@ -208,11 +149,10 @@ export default function Home({ navigate }) {
       });
     });
     return () => ctx.revert();
-  }, [assetsReady]);
+  }, []);
 
   // ===== Greystone gallery =====
   useEffect(() => {
-    if (!assetsReady) return;
     let ctx = gsap.context(() => {
       gsap.from(".grey-card", {
         y: 80,
@@ -232,11 +172,10 @@ export default function Home({ navigate }) {
       });
     });
     return () => ctx.revert();
-  }, [assetsReady]);
+  }, []);
 
   // ===== Vision section =====
   useEffect(() => {
-    if (!assetsReady) return;
     let ctx = gsap.context(() => {
       gsap.from(".vision-img", {
         scale: 1.1,
@@ -255,7 +194,7 @@ export default function Home({ navigate }) {
       });
     });
     return () => ctx.revert();
-  }, [assetsReady]);
+  }, []);
 
   // ===== Story scroll — pinned, scrubbed reveal stack =====
   //
@@ -274,7 +213,6 @@ export default function Home({ navigate }) {
   // v1.0: gated to DESKTOP via gsap.matchMedia — mobile renders a horizontal
   // swipe carousel below (see `.story-mobile`) and the navbar stays visible.
   useEffect(() => {
-    if (!assetsReady) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 768px)", () => {
       const layers = gsap.utils.toArray(".story-layer");
@@ -393,7 +331,7 @@ export default function Home({ navigate }) {
       });
     });
     return () => mm.revert();
-  }, [assetsReady]);
+  }, []);
 
   const splitWords = (s) =>
     s.split(" ").map((w, i) => (
@@ -404,20 +342,6 @@ export default function Home({ navigate }) {
 
   return (
     <>
-      {/* ============== TEMPORARY PRELOADER (replace later) ============== */}
-      {showLoader && (
-        <div
-          className={`fixed inset-0 z-[200] bg-black flex items-center justify-center transition-opacity duration-500 ease-out ${
-            assetsReady ? "opacity-0 pointer-events-none" : "opacity-100"
-          }`}
-          aria-hidden={assetsReady}
-        >
-          <span className="font-mono text-white/80 text-sm md:text-base tracking-[0.4em] uppercase animate-pulse">
-            Loading
-          </span>
-        </div>
-      )}
-
       {/* ============== 1. HERO ============== */}
       <section
         ref={heroRef}

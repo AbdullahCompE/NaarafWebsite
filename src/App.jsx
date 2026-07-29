@@ -10,6 +10,8 @@ import PastProjects from './pages/PastProjects';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import { ROUTES, useRoute } from './router';
+import TransitionProvider, { useTransition } from './providers/TransitionProvider';
+import IntroProvider from './providers/IntroProvider';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,7 +20,22 @@ gsap.registerPlugin(ScrollTrigger);
 //   window.dispatchEvent(new CustomEvent('open-contact'))
 
 export default function App() {
+  return (
+    <TransitionProvider>
+      <AppShell />
+      {/* First-load shutter — plays once on load, then unmounts itself. */}
+      <IntroProvider />
+    </TransitionProvider>
+  );
+}
+
+function AppShell() {
   const { path, navigate } = useRoute();
+  // Route every navigation through the shutter transition. Plain `navigate`
+  // stays as a fallback in case the provider isn't mounted for some reason.
+  const { navigateWithTransition } = useTransition() ?? {};
+  const go = navigateWithTransition ?? navigate;
+
   // Initialize once based on the current URL so a direct hit to /contact opens
   // the overlay without a setState-in-effect.
   const [contactOpen, setContactOpen] = useState(() => {
@@ -48,26 +65,26 @@ export default function App() {
   let PageEl;
   switch (path) {
     case ROUTES.upcoming:
-      PageEl = <Upcoming navigate={navigate} />;
+      PageEl = <Upcoming navigate={go} />;
       break;
     case ROUTES.pastProjects:
-      PageEl = <PastProjects navigate={navigate} />;
+      PageEl = <PastProjects navigate={go} />;
       break;
     case ROUTES.about:
-      PageEl = <About navigate={navigate} />;
+      PageEl = <About navigate={go} />;
       break;
     case ROUTES.home:
     default:
-      PageEl = <Home navigate={navigate} />;
+      PageEl = <Home navigate={go} />;
   }
 
   return (
     <div className="relative w-full min-h-screen bg-deep text-white selection:bg-gold selection:text-deep">
-      <Navbar currentPath={path} navigate={navigate} />
+      <Navbar currentPath={path} navigate={go} />
       <main key={path} className="relative">
         {PageEl}
       </main>
-      <Footer navigate={navigate} />
+      <Footer navigate={go} />
       {contactOpen && <Contact onClose={handleCloseContact} />}
     </div>
   );
