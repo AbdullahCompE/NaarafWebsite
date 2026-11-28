@@ -83,12 +83,12 @@ export default function Navbar({ currentPath, navigate }) {
           <span className="relative inline-block h-10 md:h-12 w-auto">
             <img
               src={logoWhite}
-              alt="ABR Developers"
+              alt="Naaraf Developers"
               className="h-10 md:h-12 w-auto object-contain"
             />
           </span>
           <span className="font-sans font-bold text-lg md:text-xl tracking-[0.08em] text-white transition-colors duration-500">
-            ABR
+            Naaraf
           </span>
         </a>
 
@@ -107,7 +107,7 @@ export default function Navbar({ currentPath, navigate }) {
             </a>
           ))}
           <MagneticButton
-            variant="brown"
+            variant="primary"
             size="sm"
             className="!px-6 !py-2.5 text-[15px]"
             onClick={() => window.dispatchEvent(new CustomEvent('open-contact'))}
@@ -127,7 +127,7 @@ export default function Navbar({ currentPath, navigate }) {
 
         {/* Mobile drawer */}
         <div
-          className={`lg:hidden absolute top-[calc(100%+10px)] left-0 right-0 rounded-[2rem] bg-white text-deep shadow-2xl overflow-hidden transition-all duration-300 origin-top ${
+          className={`lg:hidden absolute top-[calc(100%+10px)] left-0 right-0 rounded-[2rem] bg-ice text-deep shadow-2xl overflow-hidden transition-all duration-300 origin-top ${
             open ? 'opacity-100 scale-y-100' : 'opacity-0 scale-y-0 pointer-events-none'
           }`}
         >
@@ -144,7 +144,7 @@ export default function Navbar({ currentPath, navigate }) {
             ))}
             <a
               href="#contact"
-              className="mt-2 bg-brown text-white rounded-full px-6 py-3 text-center font-semibold"
+              className="mt-2 bg-accent-strong text-deep rounded-full px-6 py-3 text-center font-semibold"
               onClick={(e) => {
                 e.preventDefault();
                 window.dispatchEvent(new CustomEvent('open-contact'));

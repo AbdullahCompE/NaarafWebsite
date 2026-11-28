@@ -7,7 +7,7 @@ import doorImg from '/assets/images/pages/contact/entrance.jpg';
 export default function ContactCTA({
   headlineTop = 'ENVISION YOUR',
   headlineMid = 'FUTURE WITH',
-  brand = 'ABR',
+  brand = 'Naaraf',
   intro,
 }) {
   const wrapRef = useRef(null);
@@ -47,13 +47,13 @@ export default function ContactCTA({
         <div className="img-zoom relative overflow-hidden aspect-[4/5] lg:aspect-auto lg:min-h-[600px]">
           <img
             src={doorImg}
-            alt="Front entrance of an ABR custom home"
+            alt="Front entrance of a Naaraf custom home"
             className="cta-image absolute inset-0 w-full h-full object-cover"
           />
         </div>
 
         {/* Sage box */}
-        <div className="relative bg-sage px-8 md:px-14 lg:px-16 py-12 md:py-16 lg:py-20 text-white flex flex-col justify-center">
+        <div className="relative bg-periwinkle px-8 md:px-14 lg:px-16 py-12 md:py-16 lg:py-20 text-white flex flex-col justify-center">
           <div className="font-display tracking-[0.04em] leading-[0.95]">
             {headlineTop && <div className="cta-line text-[clamp(2.5rem,5.5vw,5.5rem)]">{headlineTop}</div>}
             {headlineMid && <div className="cta-line text-[clamp(2.5rem,5.5vw,5.5rem)]">{headlineMid}</div>}
@@ -67,14 +67,14 @@ export default function ContactCTA({
           )}
 
           <div className="mt-10 md:mt-12 flex flex-col gap-4 font-display text-2xl md:text-[28px]">
-            <a href="mailto:abr@email.com" className="cta-row group inline-flex items-center gap-4 hover:text-white/70 transition-colors">
+            <a href="mailto:naaraf@email.com" className="cta-row group inline-flex items-center gap-4 hover:text-white/70 transition-colors">
               <Mail size={22} className="opacity-70" />
-              <span>Email: abr@email.com</span>
+              <span>Email: naaraf@email.com</span>
               <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
             <a href="#" className="cta-row group inline-flex items-center gap-4 hover:text-white/70 transition-colors">
               <Facebook size={22} className="opacity-70" />
-              <span>Facebook: abr</span>
+              <span>Facebook: naaraf</span>
               <ArrowUpRight size={20} className="opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
             <a href="tel:3520000000" className="cta-row group inline-flex items-center gap-4 hover:text-white/70 transition-colors">

@@ -52,14 +52,14 @@ export default function LetsTalkCTA({ eyebrow = 'More in the works' }) {
           <span className="line block">Have a property or</span>
           <span className="line block">vision in mind?</span>
           <span className="line block">
-            <em className="text-gold not-italic">Let&apos;s talk.</em>
+            <em className="text-accent not-italic">Let&apos;s talk.</em>
           </span>
         </h2>
         {/* v0.8: now uses MagneticButton so it gets the same cursor-following
             magnetic feel as the "Contact Us" button in the navbar. */}
         <div className="lt-cta mt-12 md:mt-16 inline-block">
           <MagneticButton
-            variant="brown"
+            variant="primary"
             size="lg"
             onClick={handleClick}
             className="!px-9 !py-5 !text-lg md:!text-xl"

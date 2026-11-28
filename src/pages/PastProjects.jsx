@@ -151,7 +151,7 @@ export default function PastProjects() {
         <div className="absolute inset-0 z-0">
           <img
             src={heroImg}
-            alt="Aerial view of past ABR projects in Gainesville"
+            alt="Aerial view of past Naaraf projects in Gainesville"
             className="hero-bg-img w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/55 to-deep" />
@@ -183,7 +183,7 @@ export default function PastProjects() {
               type="button"
               ref={(el) => (cardsRef.current[i] = el)}
               onClick={() => handleCardClick(i)}
-              className="project-card group relative rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-black/40 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/60"
+              className="project-card group relative rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-black/40 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/60"
             >
               {/* Image — v0.9 (mobile): taller aspect (4/5) on phones so the
                   overlaid text has room and the top of the title doesn't get
@@ -203,7 +203,7 @@ export default function PastProjects() {
 
               {/* Content overlay (no "View details" button). */}
               <div className="project-text absolute inset-0 flex flex-col justify-end p-6 md:p-12 lg:p-16 text-white pointer-events-none">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold/90 mb-4">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-accent/90 mb-4">
                   <MapPin size={14} className="opacity-80" />
                   <span>Gainesville, FL</span>
                   <span className="opacity-50">·</span>
@@ -331,7 +331,7 @@ function DetailOverlay({ project, onClose }) {
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-t from-deep via-black/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 px-6 md:px-16 lg:px-24 pb-10 md:pb-16">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold/90 mb-4">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] md:text-xs tracking-[0.3em] uppercase text-accent/90 mb-4">
               <MapPin size={14} className="opacity-80" />
               <span>Gainesville, FL</span>
               <span className="opacity-50">·</span>
@@ -357,7 +357,7 @@ function DetailOverlay({ project, onClose }) {
           </div>
 
           <aside className="md:col-span-5 border-t md:border-t-0 md:border-l border-white/15 pt-8 md:pt-0 md:pl-10">
-            <h3 className="font-mono text-[11px] md:text-xs tracking-[0.3em] text-gold uppercase mb-6">
+            <h3 className="font-mono text-[11px] md:text-xs tracking-[0.3em] text-accent uppercase mb-6">
               Project Specs
             </h3>
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5">

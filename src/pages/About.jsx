@@ -88,18 +88,18 @@ export default function About() {
       {/* ============== HERO ============== */}
       <section ref={heroRef} className="relative w-full min-h-[100svh] overflow-hidden bg-deep">
         <div className="absolute inset-0 z-0">
-          <img src={heroImg} alt="An ABR home exterior" className="ab-hero-bg w-full h-full object-cover" />
+          <img src={heroImg} alt="A Naaraf home exterior" className="ab-hero-bg w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/55 to-deep" />
         </div>
         <div className="relative z-10 max-w-[1780px] mx-auto px-6 md:px-12 pt-40 md:pt-48 pb-16 min-h-[100svh] flex flex-col justify-center">
           <p className="ab-eyebrow font-mono text-[11px] md:text-[13px] tracking-[0.4em] text-white/80 uppercase mb-6">
-            About ABR
+            About Naaraf
           </p>
           <h1 className="ab-title font-sans font-bold uppercase text-white text-[clamp(3rem,11vw,9rem)] leading-[0.92] tracking-tight">
             {splitWords('A boutique builder.')}
           </h1>
           <p className="ab-sub mt-6 max-w-2xl font-sans text-white/85 text-lg md:text-xl leading-relaxed">
-            ABR Developers builds a small number of custom luxury homes each year across Florida — for clients who want one home built right, not many homes built fast.
+            Naaraf Developers builds a small number of custom luxury homes each year across Florida — for clients who want one home built right, not many homes built fast.
           </p>
         </div>
       </section>
@@ -114,13 +114,13 @@ export default function About() {
           </div>
           <div className="md:col-span-7 space-y-6 font-sans text-white/80 text-lg leading-[1.7]">
             <p className="ab-story-line">
-              ABR Developers was founded on a quiet conviction: that the home a family lives in should be drawn from the way they actually live — not from a marketing brochure.
+              Naaraf Developers was founded on a quiet conviction: that the home a family lives in should be drawn from the way they actually live — not from a marketing brochure.
             </p>
             <p className="ab-story-line">
               We work with discerning clients across Florida who want a partner, not a vendor. Every project begins with long conversations, careful sketches, and a slow walk of the land. We translate those into a precise, build-ready plan and stay on-site through the final walkthrough.
             </p>
             <p className="ab-story-line">
-              Today, ABR remains intentionally small. A handful of projects each year, led personally, finished personally, and stood behind for the long term.
+              Today, Naaraf remains intentionally small. A handful of projects each year, led personally, finished personally, and stood behind for the long term.
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
             {VALUES.map((v) => (
               <div key={v.label} className="ab-value">
-                <p className="font-mono text-[11px] md:text-[13px] tracking-[0.4em] text-gold uppercase mb-5">
+                <p className="font-mono text-[11px] md:text-[13px] tracking-[0.4em] text-accent uppercase mb-5">
                   {v.label}
                 </p>
                 <h3 className="font-display text-white text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] tracking-tight mb-4">
@@ -154,7 +154,7 @@ export default function About() {
       <section ref={portraitRef} className="relative w-full bg-deep py-20 md:py-32 overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-6 overflow-hidden aspect-[4/5]">
-            <img src={portraitImg} alt="An ABR project interior" className="ab-portrait-img w-full h-full object-cover" />
+            <img src={portraitImg} alt="A Naaraf project interior" className="ab-portrait-img w-full h-full object-cover" />
           </div>
           <div className="md:col-span-6">
             <h2 className="font-display text-white text-[clamp(2.5rem,5.5vw,5rem)] leading-[0.95] tracking-tight">
@@ -177,7 +177,7 @@ export default function About() {
       <section className="relative w-full bg-deep overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 py-10 md:py-16">
           <div className="overflow-hidden aspect-[16/7]">
-            <img src={craftImg} alt="Detail of ABR craftsmanship" className="w-full h-full object-cover" />
+            <img src={craftImg} alt="Detail of Naaraf craftsmanship" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>

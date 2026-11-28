@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import MagneticButton from "../components/MagneticButton";
 import LetsTalkCTA from "../components/LetsTalkCTA";
 
-import plantImg from "/assets/images/hero/hero-home.png";
+import plantImg from "/assets/images/hero/hero-home.jpg";
 
 // Heart-of-Florida zoom stack
 import zoom1 from "/assets/images/pages/home/zoom/zoom-1.png";
@@ -379,7 +379,7 @@ export default function Home({ navigate }) {
             </p>
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-4">
               <MagneticButton
-                variant="brown"
+                variant="primary"
                 size="lg"
                 onClick={() =>
                   window.dispatchEvent(new CustomEvent("open-contact"))
@@ -436,7 +436,7 @@ export default function Home({ navigate }) {
       </section>
 
       {/* ============== 3. GREYSTONE RESIDENCES ============== */}
-      {/* v0.3: unified section background — was `bg-teal`, now `bg-deep` (#133630)
+      {/* v0.3: unified section background — was `bg-teal`, now `bg-deep` (#131B39)
           v1.0: reverted the v0.9 mobile reflow and removed the brightness
           dimming on all three images. */}
       <section
@@ -542,11 +542,11 @@ export default function Home({ navigate }) {
         className="story-section hidden md:block relative w-full h-[100svh] bg-deep overflow-hidden"
       >
         <div className="absolute inset-0 max-w-[1780px] mx-auto px-6 md:px-12 flex items-center gap-6 md:gap-10">
-          {/* Left scroll-bar: thin line, thicker gold fill grows from top down */}
+          {/* Left scroll-bar: thin line, thicker accent fill grows from top down */}
           <div className="hidden md:flex shrink-0 w-8 lg:w-10 self-stretch py-24 items-center justify-center">
             <div className="relative h-72 w-px bg-white/15">
               <div
-                className="story-progress-fill absolute left-1/2 -translate-x-1/2 top-0 w-[3px] bg-gold origin-top"
+                className="story-progress-fill absolute left-1/2 -translate-x-1/2 top-0 w-[3px] bg-accent origin-top"
                 style={{ height: "100%", transform: "scaleY(0)" }}
               />
             </div>
@@ -636,7 +636,7 @@ export default function Home({ navigate }) {
           mobile widths. */}
       <section className="story-mobile md:hidden relative w-full bg-deep py-12 overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6">
-          <p className="font-mono text-[11px] tracking-[0.4em] text-gold uppercase mb-4">
+          <p className="font-mono text-[11px] tracking-[0.4em] text-accent uppercase mb-4">
             Our process
           </p>
         </div>

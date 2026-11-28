@@ -101,7 +101,7 @@ const StepTwoGraphic = () => (
 );
 
 const StepThreeGraphic = () => (
-  <svg viewBox="0 0 100 50" className="w-full h-full text-accent drop-shadow-[0_0_8px_rgba(204,88,51,0.5)]">
+  <svg viewBox="0 0 100 50" className="w-full h-full text-accent drop-shadow-[0_0_8px_rgba(242,140,75,0.5)]">
     <path 
       d="M0 25 L30 25 L35 10 L45 40 L50 25 L80 25 L85 15 L95 35 L100 25" 
       fill="none" 

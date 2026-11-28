@@ -86,7 +86,7 @@ export default function Upcoming() {
   }, []);
 
   // Blueprint timeline — v0.8: rebuilt to match example/timeline-reference.html
-  // (sticky title + gold dot pinned on the dividing line, year + text items
+  // (sticky title + accent dot pinned on the dividing line, year + text items
   // on the right column). Entrance fades retained from prior versions.
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -214,9 +214,9 @@ export default function Upcoming() {
         </div>
       </section>
 
-      {/* ============== THE ABR BLUEPRINT — v0.8: re-skinned to match
+      {/* ============== THE NAARAF BLUEPRINT — v0.8: re-skinned to match
            example/timeline-reference.html. Two columns separated by a 1px
-           vertical line; left column has a sticky title with a gold disc
+           vertical line; left column has a sticky title with a accent disc
            pinned ON the divider, right column holds the phase entries. ============== */}
       {/* v0.9 (mobile): much tighter padding above + below the timeline so the
           end of the page sits closer to the last phase. Desktop unchanged. */}
@@ -226,7 +226,7 @@ export default function Upcoming() {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:justify-between">
-            {/* LEFT column — sticky title, subheading, gold dot on divider */}
+            {/* LEFT column — sticky title, subheading, accent dot on divider */}
             <div className="relative w-full md:w-[calc(50%-40px)] pb-0 md:pb-20">
               {/* 1px vertical divider line between the two columns (desktop) */}
               <span
@@ -236,7 +236,7 @@ export default function Upcoming() {
 
               <div ref={stickyRef} className="md:sticky md:top-[20vh] relative">
                 <h2 className="blueprint-line font-display font-normal text-white text-left text-[clamp(2.5rem,6.5vw,6rem)] leading-[1] tracking-[-0.02em] mb-4">
-                  The ABR Blueprint
+                  The Naaraf Blueprint
                 </h2>
                 <p className="blueprint-body font-sans text-white/80 text-left text-[13px] md:text-[15px] tracking-[0.18em] uppercase leading-[1.5] max-w-md">
                   A twelve-month process, broken into four chapters of work —
@@ -244,7 +244,7 @@ export default function Upcoming() {
                   term.
                 </p>
 
-                {/* Solid gold disc pinned onto the divider line, vertically
+                {/* Solid accent disc pinned onto the divider line, vertically
                     aligned with the heading (matches .history-title::after
                     in the reference).
                     POSITION TUNING:
@@ -256,12 +256,12 @@ export default function Upcoming() {
                       - w-[18px] h-[18px] → dot size                          */}
                 <span
                   aria-hidden="true"
-                  className="hidden md:block absolute top-[2.6rem] -right-[20px] translate-x-1/2 w-[18px] h-[18px] rounded-full bg-gold"
+                  className="hidden md:block absolute top-[2.6rem] -right-[20px] translate-x-1/2 w-[18px] h-[18px] rounded-full bg-accent"
                 />
               </div>
             </div>
 
-            {/* RIGHT column — stacked phase items, each with a gold display
+            {/* RIGHT column — stacked phase items, each with a accent display
                 "year"-style label, title and body. */}
             <div
               ref={timelineColRef}
@@ -274,7 +274,7 @@ export default function Upcoming() {
                     i === PHASES.length - 1 ? "" : "mb-24 md:mb-[18rem]"
                   }`}
                 >
-                  <div className="font-display font-normal text-gold text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.3] mb-4">
+                  <div className="font-display font-normal text-accent text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.3] mb-4">
                     {phase.month}
                   </div>
                   <h3 className="font-display text-white text-[clamp(1.35rem,2.2vw,1.875rem)] leading-[1.2] tracking-tight mb-3">
@@ -291,7 +291,7 @@ export default function Upcoming() {
       </section>
 
       {/* ============== LET'S TALK CTA (v0.4 — replaces the old contact block) ============== */}
-      <LetsTalkCTA eyebrow="Invest with ABR" />
+      <LetsTalkCTA eyebrow="Invest with Naaraf" />
     </>
   );
 }

@@ -10,8 +10,8 @@
     @apply bg-deep text-white font-sans overflow-x-hidden antialiased;
   }
   ::selection {
-    background: #d4af37;
-    color: #133630;
+    background: #FFB45E;
+    color: #131B39;
   }
 }
 
@@ -106,7 +106,7 @@
   position: absolute;
   inset: -6px;
   border-radius: 9999px;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(255, 180, 94, 0.4);
   animation: pulse-ring 2.4s ease-out infinite;
 }
 @keyframes pulse-ring {
@@ -121,9 +121,8 @@
 
 /* Begin shutter animation css */
 :root {
-  --transition-grid: #010101; /* the shutter color */
+  --transition-grid: #0B1029; /* the shutter color (ink) — keep in sync with #boot-splash in index.html */
 } 
-/* 133630 */
 
 .transition-grid {
   position: fixed;

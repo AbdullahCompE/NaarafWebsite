@@ -2,19 +2,19 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
 const VARIANTS = {
-  brown:   'bg-brown text-white',
-  sage:    'bg-sage text-white',
-  gold:    'bg-gold text-deep',
-  outline: 'bg-transparent text-white border border-white/40',
-  light:   'bg-white text-deep',
+  primary:   'bg-accent-strong text-deep',
+  secondary: 'bg-periwinkle text-white',
+  accent:    'bg-accent text-deep',
+  outline:   'bg-transparent text-white border border-white/40',
+  light:     'bg-ice text-deep',
 };
 
 const HOVER_BG = {
-  brown:   'bg-[#3f2a1d]',
-  sage:    'bg-[#4a5530]',
-  gold:    'bg-[#b8962d]',
-  outline: 'bg-white/10',
-  light:   'bg-deep',
+  primary:   'bg-accent-hover',
+  secondary: 'bg-cornflower',
+  accent:    'bg-accent-strong',
+  outline:   'bg-white/10',
+  light:     'bg-sky',
 };
 
 export default function MagneticButton({
@@ -22,7 +22,7 @@ export default function MagneticButton({
   className = '',
   href,
   onClick,
-  variant = 'brown',
+  variant = 'primary',
   size = 'md',
 }) {
   const btnRef = useRef(null);

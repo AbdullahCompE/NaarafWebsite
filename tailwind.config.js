@@ -7,18 +7,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Figma palette
-        deep: "#133630",       // primary dark green (page bg)
-        teal: "#2b544d",       // secondary dark teal-green
-        sage: "#5f6c38",       // olive/sage CTA block
-        brown: "#5a3d2b",      // CTA button brown
-        ink: "#1a1a1a",        // footer near-black
-        gold: "#d4af37",       // gold accent
-        // Aliases retained from old design
-        primary: "#133630",
-        accent: "#d4af37",
-        background: "#F2F0E9",
-        dark: "#1a1a1a",
+        // Naaraf brand blues (light → dark)
+        ice: "#DFF2FF",
+        sky: "#A3D5FF",
+        azure: "#75BFEC",
+        cornflower: "#6F9CDE",
+        periwinkle: "#6879D0",
+
+        // Dark navy bases, derived from the periwinkle hue so white text
+        // sits on a background that reads as part of the same family.
+        deep: "#2d386f",       // page background
+        navy: "#1E2852",       // raised surfaces (footer, contact panel)
+        ink: "#0B1029",        // near-black (shutter, deepest shade)
+
+        // Complementary warm accents (orange sits opposite blue on the wheel)
+        accent: {
+          DEFAULT: "#FFB45E",  // amber — eyebrows, highlights, dots, icons
+          strong: "#F28C4B",   // apricot — primary CTA buttons (navy text)
+          hover: "#E0743A",    // CTA hover
+        },
+
+        // Aliases used by legacy components
+        primary: "#131B39",
+        background: "#DFF2FF",
+        dark: "#0B1029",
       },
       fontFamily: {
         sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],

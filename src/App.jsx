@@ -79,7 +79,7 @@ function AppShell() {
   }
 
   return (
-    <div className="relative w-full min-h-screen bg-deep text-white selection:bg-gold selection:text-deep">
+    <div className="relative w-full min-h-screen bg-deep text-white selection:bg-accent selection:text-deep">
       <Navbar currentPath={path} navigate={go} />
       <main key={path} className="relative">
         {PageEl}
