@@ -256,8 +256,8 @@ export default function Contact({ onClose }) {
               </p>
             </div>
             <ul className="divide-y divide-white/10">
-              <ContactRow icon={Mail}   label="Email"  value="naaraf@email.com"   href="mailto:naaraf@email.com" compact />
-              <ContactRow icon={Phone}  label="Phone"  value="352-000-0000"    href="tel:3520000000"        compact />
+              <ContactRow icon={Mail}   label="Email"  value="drrashidislam@gmail.com"   href="mailto:drrashidislam@gmail.com" compact />
+              <ContactRow icon={Phone}  label="Phone"  value="352-214-3672"    href="tel:3522143672"        compact />
               <ContactRow icon={MapPin} label="Studio" value="Gainesville, FL" href="#"                     compact />
             </ul>
           </div>
