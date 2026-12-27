@@ -1,0 +1,5 @@
+# https://naaraf.com — all pages may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://naaraf.com/sitemap.xml

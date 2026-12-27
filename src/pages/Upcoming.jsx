@@ -3,10 +3,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import LetsTalkCTA from "../components/LetsTalkCTA";
+import { img, SIZES } from "../lib/img";
 
-import heroMap from "/assets/images/hero/hero-upcoming.png";
-import neighborhoodImg from "/assets/images/pages/upcoming/neighborhood.png";
-import apartmentsImg from "/assets/images/pages/upcoming/rental-apartment.png";
+const heroMap = "hero/hero-upcoming";
+const neighborhoodImg = "pages/upcoming/neighborhood";
+const apartmentsImg = "pages/upcoming/rental-apartment";
 
 // v0.4: condensed timeline — exactly 4 phases labelled by month range.
 const PHASES = [
@@ -120,12 +121,20 @@ export default function Upcoming() {
     return () => ctx.revert();
   }, []);
 
+  // Each word is its own span so it can animate in separately. The words are
+  // spaced visually by margin, so a visually-hidden real space sits between
+  // them — search engines and screen readers read "Your vision", not "Yourvision".
   const splitWords = (s) =>
-    s.split(" ").map((w, i) => (
+    s.split(" ").flatMap((w, i, words) => [
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
-      </span>
-    ));
+      </span>,
+      i < words.length - 1 && (
+        <span key={`s${i}`} className="sr-only">
+          {" "}
+        </span>
+      ),
+    ]);
 
   return (
     <>
@@ -138,7 +147,9 @@ export default function Upcoming() {
       >
         <div className="absolute inset-0 z-0">
           <img
-            src={heroMap}
+            {...img(heroMap, SIZES.cover)}
+            fetchPriority="high"
+            decoding="async"
             alt="Florida regional map"
             className="hero-bg-img w-full h-full object-cover"
           />
@@ -169,7 +180,9 @@ export default function Upcoming() {
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="card-img lg:col-span-6 img-zoom overflow-hidden aspect-[4/3] lg:aspect-[16/12]">
             <img
-              src={neighborhoodImg}
+              {...img(neighborhoodImg, "(min-width: 1024px) 67vw, 133vw")}
+              loading="lazy"
+              decoding="async"
               alt="Aerial view of a premium neighborhood"
               className="w-full h-full object-cover"
             />
@@ -206,7 +219,9 @@ export default function Upcoming() {
           </div>
           <div className="card-img lg:col-span-6 order-1 lg:order-2 img-zoom overflow-hidden aspect-[4/3] lg:aspect-[16/12]">
             <img
-              src={apartmentsImg}
+              {...img(apartmentsImg, "(min-width: 1024px) 67vw, 133vw")}
+              loading="lazy"
+              decoding="async"
               alt="Aerial view of new rental apartments"
               className="w-full h-full object-cover"
             />

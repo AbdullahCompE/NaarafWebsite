@@ -2,14 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MapPin, X } from "lucide-react";
+import { img, SIZES } from "../lib/img";
 
-import heroImg from "/assets/images/hero/hero-past-project.jpg";
-import project1Img from "/assets/images/pages/past-projects/project-1/thumbnail.jpg";
-import project1Detail1 from "/assets/images/pages/past-projects/project-1/detail-1.jpg";
-import project1Detail2 from "/assets/images/pages/past-projects/project-1/detail-2.jpg";
-import greystoneExt from "/assets/images/pages/past-projects/project-2/thumbnail.png";
-import greystoneDetail1 from "/assets/images/pages/past-projects/project-2/detail-1.png";
-import greystoneDetail2 from "/assets/images/pages/past-projects/project-2/detail-2.png";
+const heroImg = "hero/hero-past-project";
+const project1Img = "pages/past-projects/project-1/thumbnail";
+const project1Detail1 = "pages/past-projects/project-1/detail-1";
+const project1Detail2 = "pages/past-projects/project-1/detail-2";
+const greystoneExt = "pages/past-projects/project-2/thumbnail";
+const greystoneDetail1 = "pages/past-projects/project-2/detail-1";
+const greystoneDetail2 = "pages/past-projects/project-2/detail-2";
 
 const PROJECTS = [
   {
@@ -129,12 +130,20 @@ export default function PastProjects() {
     };
   }, [activeIdx]);
 
+  // Each word is its own span so it can animate in separately. The words are
+  // spaced visually by margin, so a visually-hidden real space sits between
+  // them — search engines and screen readers read "Your vision", not "Yourvision".
   const splitWords = (s) =>
-    s.split(" ").map((w, i) => (
+    s.split(" ").flatMap((w, i, words) => [
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
-      </span>
-    ));
+      </span>,
+      i < words.length - 1 && (
+        <span key={`s${i}`} className="sr-only">
+          {" "}
+        </span>
+      ),
+    ]);
 
   const handleCardClick = (i) => setActiveIdx(i);
   const handleCloseDetail = () => setActiveIdx(null);
@@ -150,7 +159,9 @@ export default function PastProjects() {
       >
         <div className="absolute inset-0 z-0">
           <img
-            src={heroImg}
+            {...img(heroImg, SIZES.cover)}
+            fetchPriority="high"
+            decoding="async"
             alt="Aerial view of past Naaraf projects in Gainesville"
             className="hero-bg-img w-full h-full object-cover"
           />
@@ -193,7 +204,9 @@ export default function PastProjects() {
                   through. No tint, no brightness filter — just the image. */}
               <div className="relative aspect-[4/5] md:aspect-[16/8] overflow-hidden">
                 <img
-                  src={p.image}
+                  {...img(p.image, "(min-width: 768px) 100vw, 220vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt={`${p.title} — exterior view`}
                   className="project-img absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
                 />
@@ -324,7 +337,8 @@ function DetailOverlay({ project, onClose }) {
       {/* Hero */}
       <section className="relative z-10 w-full h-[75vh] md:h-[85vh] overflow-hidden">
         <img
-          src={project.image}
+          {...img(project.image, SIZES.cover)}
+          decoding="async"
           alt={`${project.title} — hero`}
           className="detail-hero-img w-full h-full object-cover"
         />
@@ -376,7 +390,9 @@ function DetailOverlay({ project, onClose }) {
           {project.gallery.map((src, i) => (
             <div key={i} className="overflow-hidden aspect-[4/3]">
               <img
-                src={src}
+                {...img(src, "(min-width: 768px) 67vw, 133vw")}
+                loading="lazy"
+                decoding="async"
                 alt={`${project.title} — detail ${i + 1}`}
                 className="w-full h-full object-cover"
               />

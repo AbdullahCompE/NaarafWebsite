@@ -7,9 +7,13 @@ import {
 } from "react";
 import gsap from "gsap";
 import { useRoute } from "../router";
+import { waitForCriticalImages } from "../lib/img";
 
 const ROWS = 4;
 const COLS = 16;
+
+// Longest the shutter stays closed waiting for the next page's hero image.
+const REVEAL_WAIT = 1500;
 
 const TransitionContext = createContext(null);
 export const useTransition = () => useContext(TransitionContext);
@@ -106,11 +110,13 @@ export default function TransitionProvider({ children }) {
     [navigate, path],
   );
 
-  // After the route actually changes, play the reveal.
+  // After the route actually changes, play the reveal — once the new page's
+  // hero image is decoded (capped at REVEAL_WAIT), so it never opens onto a
+  // blank hero.
   useEffect(() => {
     if (pendingReveal.current) {
       pendingReveal.current = false;
-      animateOut();
+      waitForCriticalImages(REVEAL_WAIT).then(() => animateOut());
     }
   }, [path]);
 

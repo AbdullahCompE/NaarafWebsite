@@ -1,7 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { Mail, Phone, ArrowUpRight, X, MapPin } from 'lucide-react';
-import doorImg from '/assets/images/pages/contact/entrance.jpg';
+import { img, SIZES } from '../lib/img';
+
+const doorImg = 'pages/contact/entrance';
 
 // v1.1: layouts now diverge between desktop and mobile (both render below;
 // CSS picks the right one). Both fit on screen WITHOUT scrolling.
@@ -168,7 +170,9 @@ export default function Contact({ onClose }) {
           {/* LEFT half of the parent card — image fills it, text overlaid */}
           <div className="relative col-span-7 h-full overflow-hidden">
             <img
-              src={doorImg}
+              {...img(doorImg, SIZES.cover)}
+              loading="lazy"
+              decoding="async"
               alt="Front entrance of a Naaraf custom home"
               className="cn-image absolute inset-0 w-full h-full object-cover"
             />
@@ -203,8 +207,8 @@ export default function Contact({ onClose }) {
             </div>
 
             <ul className="divide-y divide-white/10 flex-1">
-              <ContactRow icon={Mail}   label="Email"  value="naaraf@email.com"   href="mailto:naaraf@email.com" />
-              <ContactRow icon={Phone}  label="Phone"  value="352-000-0000"    href="tel:3520000000" />
+              <ContactRow icon={Mail}   label="Email"  value="drrashidislam@gmail.com"   href="mailto:drrashidislam@gmail.com" />
+              <ContactRow icon={Phone}  label="Phone"  value="352-214-3672"    href="tel:3522143672" />
               <ContactRow icon={MapPin} label="Studio" value="Gainesville, FL" href="#" />
             </ul>
           </div>
@@ -219,7 +223,9 @@ export default function Contact({ onClose }) {
       <section className="md:hidden relative w-full h-[100svh] overflow-hidden">
         {/* Image as full-bleed background */}
         <img
-          src={doorImg}
+          {...img(doorImg, SIZES.cover)}
+          loading="lazy"
+          decoding="async"
           alt="Front entrance of a Naaraf custom home"
           className="cn-image absolute inset-0 w-full h-full object-cover"
         />

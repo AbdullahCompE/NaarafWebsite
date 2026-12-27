@@ -5,33 +5,35 @@ import { ArrowRight } from "lucide-react";
 
 import MagneticButton from "../components/MagneticButton";
 import LetsTalkCTA from "../components/LetsTalkCTA";
+import { img, SIZES, useLoadNear } from "../lib/img";
 
-import plantImg from "/assets/images/hero/hero-home.jpg";
+// Image keys — resolved to responsive WebP sets by img() (src/lib/img.js).
+const plantImg = "hero/hero-home";
 
 // Heart-of-Florida zoom stack
-import zoom1 from "/assets/images/pages/home/zoom/zoom-1.png";
-import zoom2 from "/assets/images/pages/home/zoom/zoom-2.png";
-import zoom3 from "/assets/images/pages/home/zoom/zoom-3.png";
-import zoom4 from "/assets/images/pages/home/zoom/zoom-4.png";
-import zoom5 from "/assets/images/pages/home/zoom/zoom-5.png";
-import zoom6 from "/assets/images/pages/home/zoom/zoom-6.png";
+const zoom1 = "pages/home/zoom/zoom-1";
+const zoom2 = "pages/home/zoom/zoom-2";
+const zoom3 = "pages/home/zoom/zoom-3";
+const zoom4 = "pages/home/zoom/zoom-4";
+const zoom5 = "pages/home/zoom/zoom-5";
+const zoom6 = "pages/home/zoom/zoom-6";
 
 // Greystone interior photos
-import grey12 from "/assets/images/pages/home/section_2_1.jpg";
-import grey15 from "/assets/images/pages/home/section_2_2.jpg";
-import grey2 from "/assets/images/pages/home/section_2_3.jpg";
+const grey12 = "pages/home/section_2_1";
+const grey15 = "pages/home/section_2_2";
+const grey2 = "pages/home/section_2_3";
 
 // fourth section
-import grey10 from "/assets/images/pages/home/section_3.jpg";
+const grey10 = "pages/home/section_3";
 
 
 // 1001 SW house photos for the story scroll section
-import house1 from "/assets/images/pages/home/section_5_1_1.jpg";
-import house2 from "/assets/images/pages/home/section_5_1_2.jpg";
-import house3 from "/assets/images/pages/home/section_5_2_1.jpg";
-import house4 from "/assets/images/pages/home/section_5_2_2.jpg";
-import house5 from "/assets/images/pages/home/section_5_3_1.jpg";
-import house6 from "/assets/images/pages/home/section_5_3_2.jpg";
+const house1 = "pages/home/section_5_1_1";
+const house2 = "pages/home/section_5_1_2";
+const house3 = "pages/home/section_5_2_1";
+const house4 = "pages/home/section_5_2_2";
+const house5 = "pages/home/section_5_3_1";
+const house6 = "pages/home/section_5_3_2";
 
 
 const ZOOM_IMAGES = [zoom1, zoom2, zoom3, zoom4, zoom5, zoom6];
@@ -69,6 +71,13 @@ export default function Home({ navigate }) {
   const greystoneRef = useRef(null);
   const visionRef = useRef(null);
   const storyRef = useRef(null);
+  const storyMobileRef = useRef(null);
+
+  // The zoom stack and story scroll hide images off-frame / clipped until
+  // they animate in, so start loading them a screen or so before arrival.
+  useLoadNear(heartRef);
+  useLoadNear(storyRef);
+  useLoadNear(storyMobileRef);
 
   // ===== Hero entrance =====
   useEffect(() => {
@@ -333,12 +342,20 @@ export default function Home({ navigate }) {
     return () => mm.revert();
   }, []);
 
+  // Each word is its own span so it can animate in separately. The words are
+  // spaced visually by margin, so a visually-hidden real space sits between
+  // them — search engines and screen readers read "Your vision", not "Yourvision".
   const splitWords = (s) =>
-    s.split(" ").map((w, i) => (
+    s.split(" ").flatMap((w, i, words) => [
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
-      </span>
-    ));
+      </span>,
+      i < words.length - 1 && (
+        <span key={`s${i}`} className="sr-only">
+          {" "}
+        </span>
+      ),
+    ]);
 
   return (
     <>
@@ -351,7 +368,9 @@ export default function Home({ navigate }) {
           {/* v0.9 (mobile): align the hero background to the RIGHT side of the
               image so the meaningful subject doesn't get cropped on phones. */}
           <img
-            src={plantImg}
+            {...img(plantImg, SIZES.cover)}
+            fetchPriority="high"
+            decoding="async"
             alt="Sunlit room with a fiddle-leaf fig plant"
             className="hero-bg-img w-full h-full object-cover object-right md:object-center"
           />
@@ -410,11 +429,13 @@ export default function Home({ navigate }) {
         {ZOOM_IMAGES.map((src, i) => (
           <div
             key={i}
-            className="zoom-layer absolute inset-0 will-change-transform"
+            className="zoom-layer absolute inset-0"
             style={{ zIndex: i + 1 }}
           >
             <img
-              src={src}
+              {...img(src, SIZES.cover)}
+              loading="lazy"
+              decoding="async"
               alt=""
               aria-hidden="true"
               className="w-full h-full object-cover"
@@ -449,21 +470,27 @@ export default function Home({ navigate }) {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 md:items-start">
               <div className="grey-card overflow-hidden aspect-[3/4] md:mt-20">
                 <img
-                  src={grey12}
+                  {...img(grey12, "(min-width: 768px) 66vw, 100vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt="Greystone interior"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="grey-card overflow-hidden aspect-[3/4] md:-mt-6">
                 <img
-                  src={grey2}
+                  {...img(grey2, "(min-width: 768px) 66vw, 100vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt="Greystone living room"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="grey-card overflow-hidden aspect-[3/4] col-span-2 md:col-span-1 md:mt-20">
                 <img
-                  src={grey15}
+                  {...img(grey15, "(min-width: 768px) 66vw, 200vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt="Greystone bedroom"
                   className="w-full h-full object-cover"
                 />
@@ -515,7 +542,9 @@ export default function Home({ navigate }) {
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
           <div className="vision-img md:col-span-7 img-zoom overflow-hidden aspect-[4/3]">
             <img
-              src={grey10}
+              {...img(grey10, "(min-width: 768px) 66vw, 115vw")}
+              loading="lazy"
+              decoding="async"
               alt="Open concept kitchen and dining"
               className="w-full h-full object-cover"
             />
@@ -593,7 +622,9 @@ export default function Home({ navigate }) {
                         }}
                       >
                         <img
-                          src={panel.big}
+                          {...img(panel.big, "105vh")}
+                          loading="lazy"
+                          decoding="async"
                           alt=""
                           aria-hidden="true"
                           className="absolute left-0 w-full object-cover"
@@ -616,7 +647,9 @@ export default function Home({ navigate }) {
                     style={{ willChange: "clip-path" }}
                   >
                     <img
-                      src={panel.small}
+                      {...img(panel.small, "40vw")}
+                      loading="lazy"
+                      decoding="async"
                       alt=""
                       aria-hidden="true"
                       className="w-full h-full object-cover"
@@ -634,7 +667,7 @@ export default function Home({ navigate }) {
           Three panels in a horizontal snap carousel; the navbar stays visible
           because no ScrollTrigger / nav-hidden trigger fires on this page at
           mobile widths. */}
-      <section className="story-mobile md:hidden relative w-full bg-deep py-12 overflow-hidden">
+      <section ref={storyMobileRef} className="story-mobile md:hidden relative w-full bg-deep py-12 overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6">
           <p className="font-mono text-[11px] tracking-[0.4em] text-accent uppercase mb-4">
             Our process
@@ -651,7 +684,9 @@ export default function Home({ navigate }) {
                   image (3 cards / 3 images total). */}
               <div className="relative w-full aspect-[3/4] overflow-hidden">
                 <img
-                  src={panel.big}
+                  {...img(panel.big, "170vw")}
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   aria-hidden="true"
                   className="w-full h-full object-cover"

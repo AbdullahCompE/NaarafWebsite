@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Menu, X } from 'lucide-react';
 import MagneticButton from './MagneticButton';
-import { ROUTES } from '../router';
+import { ROUTES, isPlainLeftClick } from '../router';
 import logoWhite from '/assets/logos/logo-main.svg';
 
 const LINKS = [
@@ -44,13 +44,14 @@ export default function Navbar({ currentPath, navigate }) {
   }, []);
 
   const handleClick = (e, link) => {
-    if (link.anchor) return;
+    if (link.anchor || !isPlainLeftClick(e)) return;
     e.preventDefault();
     navigate(link.to);
     setOpen(false);
   };
 
   const handleLogo = (e) => {
+    if (!isPlainLeftClick(e)) return;
     e.preventDefault();
     navigate(ROUTES.home);
     setOpen(false);

@@ -1,0 +1,273 @@
+{
+  "hero/hero-about": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1350
+  },
+  "hero/hero-home": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1340
+  },
+  "hero/hero-past-project": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 768
+  },
+  "hero/hero-upcoming": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1333
+  },
+  "pages/about/banner": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/about/florida-map": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1321
+  },
+  "pages/contact/entrance": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 682
+  },
+  "pages/home/section_2_1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_2_2": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_2_3": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_3": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 681
+  },
+  "pages/home/section_5_1_1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_5_1_2": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_5_2_1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_5_2_2": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 681
+  },
+  "pages/home/section_5_3_1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1600
+  },
+  "pages/home/section_5_3_2": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 681
+  },
+  "pages/home/zoom/zoom-1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1127
+  },
+  "pages/home/zoom/zoom-2": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1129
+  },
+  "pages/home/zoom/zoom-3": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1101
+  },
+  "pages/home/zoom/zoom-4": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1122
+  },
+  "pages/home/zoom/zoom-5": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1173
+  },
+  "pages/home/zoom/zoom-6": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1321
+  },
+  "pages/past-projects/project-1/detail-1": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 681
+  },
+  "pages/past-projects/project-1/detail-2": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 681
+  },
+  "pages/past-projects/project-1/thumbnail": {
+    "widths": [
+      800,
+      1024
+    ],
+    "width": 1024,
+    "height": 768
+  },
+  "pages/past-projects/project-2/detail-1": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1350
+  },
+  "pages/past-projects/project-2/detail-2": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1350
+  },
+  "pages/past-projects/project-2/thumbnail": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1350
+  },
+  "pages/upcoming/neighborhood": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1350
+  },
+  "pages/upcoming/rental-apartment": {
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "width": 2400,
+    "height": 1470
+  }
+}

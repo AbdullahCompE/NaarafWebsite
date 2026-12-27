@@ -1,8 +1,9 @@
 import React from 'react';
-import { ROUTES } from '../router';
+import { ROUTES, isPlainLeftClick } from '../router';
 
 export default function Footer({ navigate }) {
   const handleNav = (e, to) => {
+    if (!isPlainLeftClick(e)) return;
     e.preventDefault();
     navigate(to);
   };
@@ -18,9 +19,9 @@ export default function Footer({ navigate }) {
           <div className="flex flex-col gap-3 max-w-sm">
             <h3 className="font-sans font-bold text-2xl md:text-[32px] tracking-tight">Naaraf Developers</h3>
             <p className="font-sans text-white/55 text-sm leading-relaxed">
-              We build custom luxury homes based on
+              Custom home construction in Gainesville
               <br className="hidden sm:inline" />
-              your specific needs. Your vision, seamlessly executed.
+              and across Florida. Your vision, seamlessly executed.
             </p>
           </div>
 
@@ -54,7 +55,7 @@ export default function Footer({ navigate }) {
         <div className="w-full h-px bg-white/10 mt-12 mb-6" />
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[12px] text-white/35">
-          <div>&copy; {new Date().getFullYear()} Naaraf Developers. All rights reserved.</div>
+          <div>&copy; {new Date().getFullYear()} Naaraf LLC. All rights reserved.</div>
         </div>
       </div>
     </footer>

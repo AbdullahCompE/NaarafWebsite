@@ -1,15 +1,14 @@
 
 import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
+import { waitForCriticalImages } from "../lib/img";
 
 const ROWS = 4;
 const COLS = 16;
 
-// CSS-background heroes aren't in document.images, so preload them by hand.
-const HERO_IMAGES = [];
-
-// Never trap the visitor behind the shutter if something fails to load.
-const SAFETY_TIMEOUT = 10000;
+// Never keep the visitor behind the shutter longer than this, even on a slow
+// connection — the page reveals and the hero finishes loading in view.
+const SAFETY_TIMEOUT = 3000;
 
 export default function IntroProvider() {
   const overlayRef = useRef(null);
@@ -53,18 +52,10 @@ export default function IntroProvider() {
     // Blocks fully cover the screen, matching the solid overlay behind them.
     gsap.set(blocksRef.current, { scaleX: 1 });
 
-    // --- Wait for content to actually be ready ---
-    const preloadImage = (src) =>
-      new Promise((resolve) => {
-        const img = new Image();
-        img.onload = img.onerror = () => resolve();
-        img.src = src;
-      });
-
-    const domImages = Array.from(document.images).map((img) =>
-      img.complete ? Promise.resolve() : img.decode().catch(() => {}),
-    );
-    const heroImages = HERO_IMAGES.map(preloadImage);
+    // --- Wait for the above-the-fold content only ---
+    // Just the page's hero image (marked fetchpriority="high") and the web
+    // fonts. Everything below the fold loads lazily as the visitor scrolls,
+    // so waiting on it would only hold the shutter closed for nothing.
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
 
     let revealed = false;
@@ -95,7 +86,7 @@ export default function IntroProvider() {
       });
     };
 
-    Promise.all([...domImages, ...heroImages, fonts]).then(reveal);
+    Promise.all([waitForCriticalImages(SAFETY_TIMEOUT), fonts]).then(reveal);
     const fallback = setTimeout(reveal, SAFETY_TIMEOUT);
 
     return () => clearTimeout(fallback);

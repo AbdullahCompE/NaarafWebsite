@@ -33,7 +33,7 @@ export default {
         dark: "#0B1029",
       },
       fontFamily: {
-        sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['"Playfair Display"', 'serif'],
         drama: ['"Playfair Display"', 'serif'],
         mono: ['"IBM Plex Mono"', 'monospace'],

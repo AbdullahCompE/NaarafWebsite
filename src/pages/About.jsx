@@ -3,10 +3,11 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import LetsTalkCTA from '../components/LetsTalkCTA';
+import { img, SIZES } from '../lib/img';
 
-import heroImg from '/assets/images/hero/hero-about.png';
-import portraitImg from '/assets/images/pages/about/florida-map.png';
-import craftImg from '/assets/images/pages/about/banner.jpg';
+const heroImg = "hero/hero-about";
+const portraitImg = "pages/about/florida-map";
+const craftImg = "pages/about/banner";
 
 const VALUES = [
   {
@@ -76,19 +77,27 @@ export default function About() {
     return () => ctx.revert();
   }, []);
 
+  // Each word is its own span so it can animate in separately. The words are
+  // spaced visually by margin, so a visually-hidden real space sits between
+  // them — search engines and screen readers read "Your vision", not "Yourvision".
   const splitWords = (s) =>
-    s.split(' ').map((w, i) => (
+    s.split(' ').flatMap((w, i, words) => [
       <span key={i} className="word inline-block mr-3 md:mr-5 last:mr-0">
         {w}
-      </span>
-    ));
+      </span>,
+      i < words.length - 1 && (
+        <span key={`s${i}`} className="sr-only">
+          {" "}
+        </span>
+      ),
+    ]);
 
   return (
     <>
       {/* ============== HERO ============== */}
       <section ref={heroRef} className="relative w-full min-h-[100svh] overflow-hidden bg-deep">
         <div className="absolute inset-0 z-0">
-          <img src={heroImg} alt="A Naaraf home exterior" className="ab-hero-bg w-full h-full object-cover" />
+          <img {...img(heroImg, SIZES.cover)} fetchPriority="high" decoding="async" alt="A Naaraf home exterior" className="ab-hero-bg w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/55 to-deep" />
         </div>
         <div className="relative z-10 max-w-[1780px] mx-auto px-6 md:px-12 pt-40 md:pt-48 pb-16 min-h-[100svh] flex flex-col justify-center">
@@ -154,7 +163,7 @@ export default function About() {
       <section ref={portraitRef} className="relative w-full bg-deep py-20 md:py-32 overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-6 overflow-hidden aspect-[4/5]">
-            <img src={portraitImg} alt="A Naaraf project interior" className="ab-portrait-img w-full h-full object-cover" />
+            <img {...img(portraitImg, "(min-width: 768px) 115vw, 230vw")} loading="lazy" decoding="async" alt="A Naaraf project interior" className="ab-portrait-img w-full h-full object-cover" />
           </div>
           <div className="md:col-span-6">
             <h2 className="font-display text-white text-[clamp(2.5rem,5.5vw,5rem)] leading-[0.95] tracking-tight">
@@ -177,7 +186,7 @@ export default function About() {
       <section className="relative w-full bg-deep overflow-hidden">
         <div className="max-w-[1780px] mx-auto px-6 md:px-12 py-10 md:py-16">
           <div className="overflow-hidden aspect-[16/7]">
-            <img src={craftImg} alt="Detail of Naaraf craftsmanship" className="w-full h-full object-cover" />
+            <img {...img(craftImg, SIZES.full)} loading="lazy" decoding="async" alt="Detail of Naaraf craftsmanship" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
